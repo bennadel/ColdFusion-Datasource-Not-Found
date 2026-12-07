@@ -1,0 +1,28 @@
+# OS / editor.
+.DS_Store
+.vscode/
+.idea/
+
+# Node.
+node_modules/
+
+# Local env overrides.
+.env
+.env.*
+
+# ---
+# results/: keep run metadata, verdicts and forensics text; drop bulk raw data.
+# Raw evidence for the PERSISTENT hits is kept as .gz copies (see README).
+# ---
+
+# Per-request load-generator output (~20-40 MB per trial).
+results/**/*-load.ndjson
+
+# Raw container logs and extracted REPRO events (up to ~400 MB each).
+results/**/*.log
+results/**/*events.ndjson
+!results/**/heap-dump.log
+!results/**/forensics-output.txt
+
+# Heap dumps (~80 MB each). Regenerate with bin/forensics.sh --baseline.
+results/**/*.hprof

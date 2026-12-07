@@ -1,0 +1,65 @@
+name: "cfdsn-repro"
+
+services:
+
+  # Adobe ColdFusion on CommandBox (mirrors the bennadel.com cfml service).
+  cfml:
+    build:
+      context: "./cfml/docker/"
+      dockerfile: "Dockerfile"
+    ports:
+      # For manual poking and for the sequential verdict requests in bin/trial.mjs. The
+      # load generator does NOT use this port (it talks to cfml:8080 on the compose
+      # network) in order to avoid the Docker Desktop port-proxy.
+      - "8090:8080"
+    volumes:
+      - "./cfml/app:/app"
+    environment:
+      # Experiment knobs, read at RUNTIME by Application.cfc. Changing them requires a
+      # container recreate (docker compose up -d cfml), not an image rebuild.
+      REPRO_DSN_MODE: "${REPRO_DSN_MODE:-app}" # app | server
+      REPRO_LOG: "${REPRO_LOG:-min}" # off | min | full
+      REPRO_REQUEST_TIMEOUT: "${REPRO_REQUEST_TIMEOUT:-20}"
+      REPRO_START_SLEEP_BEFORE_MS: "${REPRO_START_SLEEP_BEFORE_MS:-0}"
+      REPRO_START_SLEEP_AFTER_MS: "${REPRO_START_SLEEP_AFTER_MS:-0}"
+      REPRO_START_COMPONENTS: "${REPRO_START_COMPONENTS:-1}"
+      REPRO_INDUCE_START_FAILURES: "${REPRO_INDUCE_START_FAILURES:-0}"
+      REPRO_INDUCE_START_FAILURES_AT: "${REPRO_INDUCE_START_FAILURES_AT:-before}" # before | after
+    # CPU limit (escalation knob). "0" means no limit. Applied on recreate.
+    cpus: "${REPRO_CPUS:-0}"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    # CAUTION: The CommandBox base image defines a healthcheck that HTTP-requests the
+    # app. That would act as a hidden single-threaded warm-up request after every
+    # restart. Override it, the same way the blog does.
+    healthcheck:
+      test: "echo hello"
+
+  # MySQL server (same image and config as the blog).
+  mysql:
+    build:
+      context: "./mysql/docker/"
+      dockerfile: "Dockerfile"
+    environment:
+      MYSQL_DATABASE: "repro"
+      MYSQL_ROOT_PASSWORD: "password"
+    volumes:
+      - "./mysql/init:/docker-entrypoint-initdb.d"
+    # A REAL healthcheck so that "MySQL is down" is never confused with "datasource not
+    # found". Uses TCP (-h 127.0.0.1) so it doesn't pass against the temporary
+    # socket-only server that runs during first-time initialization.
+    healthcheck:
+      test: "mysqladmin ping -h 127.0.0.1 -uroot -ppassword --silent"
+      interval: "2s"
+      timeout: "5s"
+      retries: 60
+
+  # Load generator. Idles until bin/trial.mjs execs load.mjs inside of it.
+  load:
+    image: "node:24-alpine"
+    volumes:
+      - "./load:/load:ro"
+      - "./results:/results"
+    command: [ "sleep", "infinity" ]
+    init: true

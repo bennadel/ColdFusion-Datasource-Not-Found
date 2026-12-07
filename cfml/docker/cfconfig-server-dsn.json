@@ -1,0 +1,19 @@
+{
+	"adminPassword": "password",
+	"datasources": {
+		"repro_server": {
+			"class": "com.mysql.cj.jdbc.Driver",
+			"dbdriver": "MySQL",
+			"host": "mysql",
+			"port": "3306",
+			"database": "repro",
+			"username": "root",
+			"password": "password",
+			"dsn": "jdbc:mysql://{host}:{port}/{database}",
+			"custom": "allowMultiQueries=true&characterEncoding=UTF-8&serverTimezone=UTC&connectionTimeZone=UTC&preserveInstants=false&tinyInt1isBit=false&useConfigs=maxPerformance",
+			"blob": "true",
+			"clob": "true",
+			"validate": "false"
+		}
+	}
+}

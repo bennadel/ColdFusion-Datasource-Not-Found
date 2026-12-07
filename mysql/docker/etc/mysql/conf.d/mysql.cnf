@@ -1,0 +1,9 @@
+[mysql]
+default-character-set=utf8mb4
+
+[mysqld]
+character-set-server=utf8mb4
+collation-server=utf8mb4_0900_ai_ci
+# DEVIATION from bennadel.com: raised from the default (151) so that "Too many
+# connections" errors under high load-test concurrency are never confused with hits.
+max_connections=2000

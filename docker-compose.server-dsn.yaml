@@ -1,0 +1,14 @@
+# Control C1: datasource defined at the SERVER level (CFConfig, baked into the image)
+# instead of per-application via this.datasources.
+# --
+# Usage:
+#   export COMPOSE_FILE=docker-compose.yaml:docker-compose.server-dsn.yaml
+#   export REPRO_DSN_MODE=server
+#   docker compose build cfml && docker compose up -d
+#   node bin/trial.mjs --label c1-server-dsn ...
+services:
+  cfml:
+    image: "cfdsn-repro-cfml:server-dsn"
+    build:
+      args:
+        SERVER_JSON: "server-dsn.json"
