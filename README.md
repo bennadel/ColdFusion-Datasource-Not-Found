@@ -373,3 +373,113 @@ It was removed on 2026-12-07; runs since then use container restarts.
   "Too many connections" errors from being counted as hits.
 - **The healthcheck is overridden to `echo hello`.** The base image's own healthcheck
   would send a hidden warm-up request after every restart.
+
+## Workaround test: `onError` guard calls `applicationStop()` (2026-12-08)
+
+This section is separate from the findings above. It tests a recovery step for production.
+It does not add evidence about the cause.
+
+### The guard
+
+Hits 1-3 showed that `applicationStop()` recovers the broken application. The guard calls it
+automatically from `onError()` when `onApplicationStart()` fails with "could not be found".
+It is off by default and turned on with `REPRO_GUARD=on`.
+
+```cfml
+if (
+	( envString( "REPRO_GUARD", "off" ) == "on" ) &&
+	( eventName == "onApplicationStart" ) &&
+	findNoCase( "could not be found", errorMessage )
+	) {
+	var guardNumber = jvmCounter( "repro.guardCount" ).incrementAndGet();
+	probe( "guard.fire", { "guardNumber": guardNumber }, ( guardNumber <= 200 ) );
+	try {
+		applicationStop();
+		probe( "guard.stopped", { "guardNumber": guardNumber }, ( guardNumber <= 200 ) );
+	} catch ( any stopError ) {
+		probe( "guard.error", { ... }, true );
+	}
+}
+```
+
+Without the probes, the production version is the `if` and the `applicationStop()` call.
+
+### Harness changes for this test
+
+- **`REPRO_GUARD`** (`on` | `off`, default `off`): turns the guard on. Set in `docker-compose.yaml`.
+- **`--short-circuit true`** (`bin/trial.mjs`): the trial follows the container log live.
+  - As soon as an `onApplicationStart()` completes in the new JVM with no earlier
+    "could not be found" failure, it stops the load and uses a short verdict: 1s quiet, then
+    2 requests. Clean trials drop from about 46s to about 15s.
+  - If start #1 fails with "could not be found", the trial runs in full.
+  - `load/load.mjs` stops early through a new `--stop-file` option.
+  - Options `--short-quiet-ms` (default 1000) and `--short-verdict-count` (default 2) set the
+    short verdict.
+- **New verdicts:**
+  - `SELF_HEALED`: a "could not be found" start failure was followed by a successful start
+    in the same JVM.
+  - `DSN_START_FAIL_OTHER`: a "could not be found" start failure with no `PERSISTENT*`
+    verdict and no later successful start.
+  - Both count as hits and stop the run.
+- **Trial log line:** adds `short=<ms>` and the guard counts, `guard={"fire":..,"stopped":..,"error":..}`.
+
+Because the load now stops about 8s after the restart, TRANSIENT trials fell from about
+23% to about 4%. Whether the shorter load also changes the hit rate is not known.
+
+### Result
+
+Run `guard-short-c200`: `REPRO_GUARD=on`, `restart`, concurrency 200, `--gate ready-log`,
+`--stop-timeout 5`, `--short-circuit true`. The run hit on trial 237 of 237 (228 CLEAN,
+8 TRANSIENT, 1 SELF_HEALED). Evidence:
+`results/2026-12-08T19-23-55-685Z-guard-short-c200/trial-237-events.ndjson.gz` and
+`trial-237-cfml.log.gz`.
+
+Timeline of the new JVM, from the first `start.enter`:
+
+| Time | Event |
+|---|---|
+| 0 ms | Start #1 begins (request 8). |
+| +46 ms | Start #1 fails: "Datasource repro could not be found". This is the same first-start failure as hits 1-3. |
+| +54 ms | Guard #1 fires; `applicationStop()` returns without error. |
+| +54 to +123 ms | Starts #2-#16, from requests already in flight, fail. The guard fires 5 more times, on the "could not be found" failures. |
+| +297 ms | Start #17 succeeds. |
+| After | The application serves normally. All 10 verdict requests return 200. |
+
+Failed starts in this JVM:
+
+| `start.fail` message | Count | Cause |
+|---|---|---|
+| Datasource repro could not be found. | 6 | The bug. The guard fired on each. |
+| Attribute validation error for tag cfquery (datasource is `''`) | 7 | Side effect: the application was stopped while this request was in its start, so it had no default datasource. |
+| Error Executing Database Query (No operations allowed after connection closed) | 1 | Side effect: `applicationStop()` closed the pool during this request's query. |
+
+Totals: 19 `start.enter`, 5 `start.exit` (several starts ran at once after the stop),
+14 `start.fail`, 6 `guard.fire`, 6 `guard.stopped`, 0 `guard.error`.
+
+Load clients after the restart got 95,326 OK and 14 errors (6 dsn-not-found, 8 other 503s).
+All 14 errors were in the first 0.3s.
+
+### What this shows
+
+- **The guard recovers the bug under load, without a restart.** In hits 1-3, with no
+  guard, the same first-start failure never cleared: hit 3 failed about 28,000 later starts
+  and stayed broken after 60s with no traffic. Here, the application served normally
+  about 0.25s after the guard's first `applicationStop()`.
+- **The guard has a short side effect.** Requests that are inside `onApplicationStart()`
+  when another request calls `applicationStop()` can fail once: their datasource is
+  empty or their connection is closed. These failures stopped within about 0.3s here.
+  They are not "could not be found", so the guard ignores them, which is correct.
+- **The guard fires more than once.** Several requests fail with "could not be found"
+  at the same time, so `applicationStop()` ran 6 times. No call errored, and recovery
+  was not delayed.
+
+### Limits
+
+- This is one guarded hit. It shows the guard works in this setup, not how often it
+  works.
+- It was tested on CommandBox/Undertow in Docker, not on IIS with the ISAPI connector.
+- The guard treats the symptom. The cause, ColdFusion skipping creation of the
+  per-application datasource, is unchanged.
+- Restarts across all runs: 4 hits in 727 (0.0055, 95% CI 0.002-0.014).
+
+For production, log each firing of the guard, so you can see how often the bug occurs.

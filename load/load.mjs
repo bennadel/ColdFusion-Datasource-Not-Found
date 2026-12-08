@@ -42,6 +42,9 @@ const connectTimeoutMs = int( args[ "connect-timeout-ms" ], 500 );
 const requestTimeoutMs = int( args[ "request-timeout-ms" ], 60000 );
 const gate = ( args.gate ?? "none" );
 const gateFile = args[ "gate-file" ];
+// Optional early stop: when this file exists, the load ends (bin/trial.mjs creates it once
+// the new JVM's first onApplicationStart() has succeeded).
+const stopFile = args[ "stop-file" ];
 const outPath = args.out;
 
 if ( ! outPath ) {
@@ -78,6 +81,7 @@ let firstErrorResponse = null;
 let stopping = false;
 let paused = false;
 let releasedAt = null;
+let stoppedEarlyAt = null;
 
 const connErrors = { warm: {}, outage: {}, post: {} };
 const responses = { warm: {}, post: {} };
@@ -169,6 +173,13 @@ function tick() {
 	if ( ( t - tStart ) >= maxMs ) {
 
 		stopping = true;
+
+	}
+
+	if ( stopFile && ( phase !== "warm" ) && ! stopping && fs.existsSync( stopFile ) ) {
+
+		stopping = true;
+		stoppedEarlyAt = t;
 
 	}
 
@@ -464,6 +475,7 @@ function buildSummary() {
 		tListen: tListen && Math.round( tListen ),
 		tFirstResponse: tFirstResponse && Math.round( tFirstResponse ),
 		releasedAt: releasedAt && Math.round( releasedAt ),
+		stoppedEarlyAt: stoppedEarlyAt && Math.round( stoppedEarlyAt ),
 		outageSeen: !! tOutage,
 		// Fidelity: how many requests connected right after the listener opened.
 		accepted100ms: within( 100 ),

@@ -207,6 +207,40 @@ component {
 
 		probe( "error", data, ( errorNumber <= 200 ) );
 
+		// Self-healing guard (REPRO_GUARD=on): once the application fails to start with the
+		// "datasource could not be found" error, it never recovers on its own. Stop the
+		// application so that the next request runs a fresh onApplicationStart().
+		if (
+			( envString( "REPRO_GUARD", "off" ) == "on" ) &&
+			( eventName == "onApplicationStart" ) &&
+			findNoCase( "could not be found", errorMessage )
+			) {
+
+			var guardNumber = jvmCounter( "repro.guardCount" ).incrementAndGet();
+
+			probe( "guard.fire", { "guardNumber": guardNumber }, ( guardNumber <= 200 ) );
+
+			try {
+
+				applicationStop();
+				probe( "guard.stopped", { "guardNumber": guardNumber }, ( guardNumber <= 200 ) );
+
+			} catch ( any stopError ) {
+
+				probe(
+					"guard.error",
+					{
+						"guardNumber": guardNumber,
+						"type": toString( stopError.type ?: "" ),
+						"message": toString( stopError.message ?: "" )
+					},
+					true
+				);
+
+			}
+
+		}
+
 		cfheader( statusCode = 503 );
 		cfheader( name = "X-Repro-Boot", value = getBootId() );
 		cfheader( name = "X-Repro-Event", value = eventName );

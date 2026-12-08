@@ -10,6 +10,10 @@
 //   4. Quiet period, then 10 sequential "verdict" requests.
 //   5. Classify: CLEAN | TRANSIENT | PERSISTENT | PERSISTENT_OTHER | OTHER.
 //      PERSISTENT is re-checked after 60s of no traffic -> PERSISTENT_CONFIRMED.
+//      A "could not be found" start failure in the new JVM that did NOT end PERSISTENT is
+//      SELF_HEALED (a later start succeeded, e.g. via REPRO_GUARD) or DSN_START_FAIL_OTHER.
+//   --short-circuit true: stop the load as soon as the new JVM's onApplicationStart()
+//      succeeds, then do a short verdict (a successful first start has never broken later).
 
 import { spawn } from "node:child_process";
 import fs from "node:fs";
@@ -49,8 +53,20 @@ const opts = {
 	// On any PERSISTENT* verdict, run bin/forensics.sh (thread dumps, heap dump, recovery
 	// steps) BEFORE anything restarts. Also captures one healthy-JVM baseline per run.
 	forensics: ( args.forensics !== "false" ),
-	heap: ( args.heap !== "false" )
+	heap: ( args.heap !== "false" ),
+	// Short-circuit: follow the new JVM's REPRO events live. As soon as an
+	// onApplicationStart() succeeds (with no "could not be found" start failure before it),
+	// stop the load and do a short verdict. A "could not be found" start failure keeps the
+	// full trial (load for --after-ms, full verdict, confirmation, forensics).
+	shortCircuit: ( args[ "short-circuit" ] === "true" ),
+	shortQuietMs: int( args[ "short-quiet-ms" ], 1000 ),
+	shortVerdictCount: int( args[ "short-verdict-count" ], 2 )
 };
+
+// Verdicts that count as a hit (the "could not be found" start failure happened).
+const HIT_VERDICTS = [ "PERSISTENT", "PERSISTENT_CONFIRMED", "PERSISTENT_OTHER", "SELF_HEALED", "DSN_START_FAIL_OTHER" ];
+// Verdicts that stop the run (with --stop-on-hit).
+const STOP_VERDICTS = [ "PERSISTENT_CONFIRMED", "SELF_HEALED", "DSN_START_FAIL_OTHER" ];
 
 if ( opts.streak ) {
 
@@ -96,7 +112,7 @@ for ( let n = 1 ; n <= opts.trials ; n++ ) {
 	trials.push( trial );
 	tally[ trial.verdict ] = ( ( tally[ trial.verdict ] ?? 0 ) + 1 );
 
-	const isHit = trial.verdict.startsWith( "PERSISTENT" );
+	const isHit = HIT_VERDICTS.includes( trial.verdict );
 
 	currentStreak = isHit ? ( currentStreak + 1 ) : 0;
 	longestStreak = Math.max( longestStreak, currentStreak );
@@ -106,12 +122,14 @@ for ( let n = 1 ; n <= opts.trials ; n++ ) {
 		`Trial ${ pad( n ) }: ${ trial.verdict.padEnd( 22 ) } ` +
 		`accepted1s=${ trial.load?.accepted1s ?? "?" } ` +
 		`post=${ JSON.stringify( trial.load?.responses?.post ?? {} ) } ` +
-		`verdict=${ trial.verdictSummary }`
+		`verdict=${ trial.verdictSummary }` +
+		( trial.shortCircuitMs ? ` short=${ trial.shortCircuitMs }ms` : "" ) +
+		( trial.guard ? ` guard=${ JSON.stringify( trial.guard ) }` : "" )
 	);
 
-	if ( ( trial.verdict === "PERSISTENT_CONFIRMED" ) && opts.stopOnHit ) {
+	if ( STOP_VERDICTS.includes( trial.verdict ) && opts.stopOnHit ) {
 
-		log( "PERSISTENT_CONFIRMED hit. Stopping." );
+		log( `${ trial.verdict } hit. Stopping.` );
 		log( opts.forensics
 			? "Forensics already ran (its recovery steps may have recovered the server)."
 			: "Next: ./bin/forensics.sh (BEFORE restarting anything)."
@@ -162,6 +180,8 @@ async function runTrial( n ) {
 
 	}
 
+	// Boot ID of the JVM that is about to be restarted (its events are ignored).
+	trial.oldBoot = ( await probeRequest( 10000 ) ).boot;
 	trial.neoBefore = await neoChecksums();
 
 	const readyBaseline = ( opts.gate === "ready-log" )
@@ -185,15 +205,71 @@ async function runTrial( n ) {
 
 	}
 
+	const stopFile = path.join( runDir, `${ prefix }-stop` );
+
+	if ( opts.shortCircuit ) {
+
+		loadArgs.push( "--stop-file", `${ containerRunDir }/${ prefix }-stop` );
+
+	}
+
 	let restartPromise = null;
 	let gatePromise = null;
+	let follower = null;
+
+	// Live REPRO events from the new JVM (short-circuit mode).
+	const onLiveEvent = ( event ) => {
+
+		if ( ! event || ( event.boot === trial.oldBoot ) ) return;
+
+		if ( ( event.phase === "start.fail" ) && /could not be found/i.test( event.message ?? "" ) ) {
+
+			if ( ! trial.liveDsnFailAt ) {
+
+				trial.liveDsnFailAt = Date.now();
+				log( `Trial ${ pad( n ) }: LIVE "could not be found" start failure (startNumber=${ event.startNumber }). Running the full trial.` );
+
+			}
+
+		}
+
+		if ( event.phase === "start.exit" ) {
+
+			if ( trial.liveDsnFailAt ) {
+
+				if ( ! trial.liveStartAfterFailAt ) {
+
+					trial.liveStartAfterFailAt = Date.now();
+					log( `Trial ${ pad( n ) }: LIVE successful start AFTER the failure (startNumber=${ event.startNumber }).` );
+
+				}
+
+			} else if ( ! trial.shortCircuitAt ) {
+
+				trial.shortCircuitAt = Date.now();
+				trial.shortCircuitMs = ( trial.shortCircuitAt - trial.tRestart );
+				fs.writeFileSync( stopFile, String( trial.shortCircuitAt ) );
+
+			}
+
+		}
+
+	};
 
 	const loadResult = await runCompose( loadArgs, ( line ) => {
 
 		if ( line.startsWith( "WARM_DONE" ) && ! restartPromise ) {
 
 			trial.tRestart = Date.now();
-			restartPromise = restart();
+			restartPromise = restart().then( () => {
+
+				if ( opts.shortCircuit ) {
+
+					follower = followEvents( trial.tRestart - 2000, onLiveEvent );
+
+				}
+
+			});
 
 			if ( opts.gate === "ready-log" ) {
 
@@ -209,6 +285,7 @@ async function runTrial( n ) {
 
 	await restartPromise;
 	await gatePromise;
+	follower?.stop();
 
 	const summaryLine = loadResult.lines.find( ( line ) => line.startsWith( "SUMMARY " ) );
 
@@ -217,20 +294,23 @@ async function runTrial( n ) {
 		: { error: "No SUMMARY line from load.mjs.", stderr: loadResult.stderr.slice( -2000 ) }
 	;
 
-	// Quiet period, then sequential verdict requests.
-	await sleep( opts.quietMs );
-	trial.verdictResults = await verdictRequests( opts.verdictCount );
+	// Quiet period, then sequential verdict requests (shorter when short-circuited).
+	const isShort = !! ( trial.shortCircuitAt && ! trial.liveDsnFailAt );
+	const verdictCount = isShort ? opts.shortVerdictCount : opts.verdictCount;
+
+	await sleep( isShort ? opts.shortQuietMs : opts.quietMs );
+	trial.verdictResults = await verdictRequests( verdictCount );
 
 	const dsnFailures = trial.verdictResults.filter( ( r ) => ( r.cls === "dsn_not_found" ) ).length;
 	const anyFailures = trial.verdictResults.filter( ( r ) => ( r.cls !== "ok" ) ).length;
-	const threshold = Math.ceil( opts.verdictCount * 0.9 );
+	const threshold = Math.ceil( verdictCount * 0.9 );
 	const post = ( trial.load.responses?.post ?? {} );
 	const postErrors = Object.entries( post )
 		.filter( ( [ cls ] ) => ( cls !== "ok" ) )
 		.reduce( ( sum, [ , count ] ) => ( sum + count ), 0 )
 	;
 
-	trial.verdictSummary = `${ opts.verdictCount - anyFailures }/${ opts.verdictCount } ok (dsn=${ dsnFailures })`;
+	trial.verdictSummary = `${ verdictCount - anyFailures }/${ verdictCount } ok (dsn=${ dsnFailures })`;
 
 	if ( ! trial.load.outageSeen || ! trial.load.tFirstResponse ) {
 
@@ -298,6 +378,42 @@ async function runTrial( n ) {
 			.filter( ( e ) => e && /^start\./.test( e.phase ) )
 			.slice( 0, 5 )
 		;
+
+		// Hit detection from the new JVM's events: a "could not be found" start failure.
+		// With the guard on, a later successful start means the guard healed it.
+		const newEvents = events
+			.map( safeJson )
+			.filter( ( e ) => e && ( e.boot !== trial.oldBoot ) )
+		;
+		const firstDsnFail = newEvents.findIndex( ( e ) => ( e.phase === "start.fail" ) && /could not be found/i.test( e.message ?? "" ) );
+		const guardEvents = newEvents.filter( ( e ) => /^guard\./.test( e.phase ) );
+
+		if ( guardEvents.length ) {
+
+			trial.guard = {
+				fire: guardEvents.filter( ( e ) => ( e.phase === "guard.fire" ) ).length,
+				stopped: guardEvents.filter( ( e ) => ( e.phase === "guard.stopped" ) ).length,
+				error: guardEvents.filter( ( e ) => ( e.phase === "guard.error" ) ).length
+			};
+
+		}
+
+		if ( firstDsnFail >= 0 ) {
+
+			trial.dsnStartFail = true;
+			trial.startExitAfterDsnFail = newEvents.slice( firstDsnFail ).some( ( e ) => ( e.phase === "start.exit" ) );
+
+			if ( ! trial.verdict.startsWith( "PERSISTENT" ) ) {
+
+				trial.preEventVerdict = trial.verdict;
+				trial.verdict = trial.startExitAfterDsnFail
+					? "SELF_HEALED"
+					: "DSN_START_FAIL_OTHER"
+				;
+
+			}
+
+		}
 
 	}
 
@@ -593,6 +709,49 @@ function classify( result ) {
 
 
 /**
+* I follow the cfml container's stdout (from the given time) and invoke onEvent for each
+* parsed REPRO event. Returns { stop }.
+*/
+function followEvents( sinceMs, onEvent ) {
+
+	const child = spawn(
+		"docker",
+		[ "compose", "logs", "-f", "--no-color", "--no-log-prefix", "--since", new Date( sinceMs ).toISOString(), "cfml" ],
+		{ cwd: ROOT, env: process.env }
+	);
+	let partial = "";
+
+	child.stdout.on( "data", ( chunk ) => {
+
+		partial += chunk;
+
+		const parts = partial.split( "\n" );
+
+		partial = parts.pop();
+
+		for ( const line of parts ) {
+
+			const json = line.match( /REPRO (\{.*\})\s*$/ )?.[ 1 ];
+
+			if ( json ) {
+
+				onEvent( safeJson( json ) );
+
+			}
+
+		}
+
+	});
+	child.stderr.on( "data", () => {} );
+
+	return {
+		stop: () => child.kill()
+	};
+
+}
+
+
+/**
 * I run a docker compose command to completion (output captured).
 */
 function compose( composeArgs, { quiet = false } = {} ) {
@@ -664,7 +823,7 @@ function runCompose( composeArgs, onLine, quiet = true ) {
 function summarize() {
 
 	const attempts = trials.filter( ( t ) => ( t.verdict !== "OTHER" ) ).length;
-	const hits = trials.filter( ( t ) => t.verdict.startsWith( "PERSISTENT" ) ).length;
+	const hits = trials.filter( ( t ) => HIT_VERDICTS.includes( t.verdict ) ).length;
 
 	return {
 		runId,

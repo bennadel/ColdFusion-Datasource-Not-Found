@@ -27,6 +27,7 @@ services:
       REPRO_START_SQL_SLEEP_STARTS: "${REPRO_START_SQL_SLEEP_STARTS:-1}"
       REPRO_INDUCE_START_FAILURES: "${REPRO_INDUCE_START_FAILURES:-0}"
       REPRO_INDUCE_START_FAILURES_AT: "${REPRO_INDUCE_START_FAILURES_AT:-before}" # before | after
+      REPRO_GUARD: "${REPRO_GUARD:-off}" # on | off (onError calls applicationStop() on a "could not be found" start failure)
     # CPU limit (escalation knob). "0" means no limit. Applied on recreate.
     cpus: "${REPRO_CPUS:-0}"
     depends_on:

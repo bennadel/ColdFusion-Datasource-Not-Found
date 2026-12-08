@@ -1,0 +1,6 @@
+Writing to /Users/bennadel/Sites/ColdFusion-Datasource-Not-Found/results/2026-12-08T19-23-55-685Z-guard-short-c200/trial-01-baseline-forensics
+JVM pid: 7
+main [01-before]: HTTP/1.1 200 OK 
+thread dumps: 3
+heap dump:  82M
+Done (baseline). Evidence in /Users/bennadel/Sites/ColdFusion-Datasource-Not-Found/results/2026-12-08T19-23-55-685Z-guard-short-c200/trial-01-baseline-forensics

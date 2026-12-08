@@ -1,0 +1,38 @@
+{
+  "runId": "2026-12-08T19-21-54-803Z-smoke-guard-short",
+  "opts": {
+    "label": "smoke-guard-short",
+    "trials": 3,
+    "concurrency": 200,
+    "variant": "restart",
+    "stopTimeout": "5",
+    "gate": "ready-log",
+    "readyPattern": "application services are now available|ColdFusion started",
+    "warmMs": 3000,
+    "afterMs": 20000,
+    "quietMs": 5000,
+    "verdictCount": 10,
+    "confirmWaitMs": 60000,
+    "stopOnHit": true,
+    "streak": false,
+    "skipSetup": false,
+    "forensics": true,
+    "heap": true,
+    "shortCircuit": true,
+    "shortQuietMs": 1000,
+    "shortVerdictCount": 2
+  },
+  "tally": {
+    "CLEAN": 3
+  },
+  "attempts": 3,
+  "hits": 0,
+  "hitRate": 0,
+  "hitRate95": [
+    0,
+    0.562
+  ],
+  "longestStreak": 0,
+  "neoChangedInTrials": [],
+  "medianAccepted1s": 200
+}

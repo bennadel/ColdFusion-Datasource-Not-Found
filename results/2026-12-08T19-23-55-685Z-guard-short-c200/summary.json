@@ -1,0 +1,40 @@
+{
+  "runId": "2026-12-08T19-23-55-685Z-guard-short-c200",
+  "opts": {
+    "label": "guard-short-c200",
+    "trials": 2000,
+    "concurrency": 200,
+    "variant": "restart",
+    "stopTimeout": "5",
+    "gate": "ready-log",
+    "readyPattern": "application services are now available|ColdFusion started",
+    "warmMs": 3000,
+    "afterMs": 20000,
+    "quietMs": 5000,
+    "verdictCount": 10,
+    "confirmWaitMs": 60000,
+    "stopOnHit": true,
+    "streak": false,
+    "skipSetup": false,
+    "forensics": true,
+    "heap": true,
+    "shortCircuit": true,
+    "shortQuietMs": 1000,
+    "shortVerdictCount": 2
+  },
+  "tally": {
+    "CLEAN": 228,
+    "TRANSIENT": 8,
+    "SELF_HEALED": 1
+  },
+  "attempts": 237,
+  "hits": 1,
+  "hitRate": 0.004219409282700422,
+  "hitRate95": [
+    0.001,
+    0.024
+  ],
+  "longestStreak": 1,
+  "neoChangedInTrials": [],
+  "medianAccepted1s": 200
+}
