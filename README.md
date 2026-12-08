@@ -475,11 +475,30 @@ All 14 errors were in the first 0.3s.
 
 ### Limits
 
-- This is one guarded hit. It shows the guard works in this setup, not how often it
-  works.
-- It was tested on CommandBox/Undertow in Docker, not on IIS with the ISAPI connector.
+- There is one guarded hit locally and one in production (see below). That shows the
+  guard works, not how often it works.
 - The guard treats the symptom. The cause, ColdFusion skipping creation of the
   per-application datasource, is unchanged.
 - Restarts across all runs: 4 hits in 727 (0.0055, 95% CI 0.002-0.014).
 
 For production, log each firing of the guard, so you can see how often the bug occurs.
+
+### Confirmed in production (2026-12-08)
+
+The guard was added to the bennadel.com `Application.cfc`, and the ColdFusion service
+was restarted under normal production traffic. That environment is Adobe ColdFusion 2025
+on Windows, behind IIS.
+
+- **The bug happened.** The first query in `onApplicationStart()`
+  (`assertDatasourceSettings()`) threw
+  `java.sql.SQLException: Datasource bennadel could not be found` at
+  `coldfusion.sql.DataSrcImpl.validate(DataSrcImpl.java:97)`. This is the same stack as
+  the local hits.
+- **The guard fired once.** The application's fatal log shows the datasource error,
+  then right after it "Datasource error on startup, stopping application."
+- **The site recovered with no second restart.** Before the guard, this failure needed a
+  manual service restart every time.
+
+The production guard checks `eventName == "onApplicationStart"` and the root cause's
+message against `datasource \w+ could not be found`. It logs the error and calls
+`applicationStop()`.
