@@ -35,8 +35,8 @@ same as the blog's, with the connection values hard-coded.
   [Hit 3](#hit-3-2026-12-08-heap-and-histogram-show-the-datasource-was-never-created).
 
 Evidence per hit is under `results/` (forensics folders and `.gz` copies of the raw logs and
-events). Heap dumps are not in the repository because they contain Adobe code; they are kept
-locally and are available on request.
+events). The hit-3 heap dumps (broken and healthy JVM) and the key hit-3 files are in
+[`ForAdobe.zip`](ForAdobe.zip), which has its own `README.md` explaining each file.
 
 ## Layout
 

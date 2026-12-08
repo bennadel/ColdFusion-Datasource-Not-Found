@@ -26,11 +26,8 @@ results/**/*events.ndjson
 
 # Heap dumps (~80 MB each). Regenerate with bin/forensics.sh --baseline.
 results/**/*.hprof
-# Compressed heap dumps too: they contain loaded Adobe code. Kept locally, available on request.
+# Compressed heap dumps too (hit 3 and its baseline are included in ForAdobe.zip instead).
 results/**/*.hprof.gz
 
 # Blog post draft (not part of the repo).
 blogpost.md
-
-# Evidence bundle for Adobe (contains heap dumps; sent privately).
-ForAdobe.zip
