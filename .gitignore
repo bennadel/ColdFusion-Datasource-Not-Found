@@ -28,3 +28,6 @@ results/**/*events.ndjson
 results/**/*.hprof
 # Compressed heap dumps too: they contain loaded Adobe code. Kept locally, available on request.
 results/**/*.hprof.gz
+
+# Blog post draft (not part of the repo).
+blogpost.md
