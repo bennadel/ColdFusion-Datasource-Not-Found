@@ -31,3 +31,6 @@ results/**/*.hprof.gz
 
 # Blog post draft (not part of the repo).
 blogpost.md
+
+# Evidence bundle for Adobe (contains heap dumps; sent privately).
+ForAdobe.zip
