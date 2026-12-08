@@ -1,0 +1,1632 @@
+7:
+2026-12-07 18:08:15
+Full thread dump OpenJDK 64-Bit Server VM (21.0.13+9-LTS mixed mode, sharing)
+                 JDK version: OpenJDK Runtime Environment Temurin-21.0.13+9 (21.0.13+9) (build 21.0.13+9-LTS)
+
+Threads class SMR info:
+_java_thread_list=0x0000ffff500689b0, length=117, elements={
+0x0000ffff9c0f08c0, 0x0000ffff9c0f1ec0, 0x0000ffff9c0f3670, 0x0000ffff9c0f4cd0,
+0x0000ffff9c0f6290, 0x0000ffff9c0f7d80, 0x0000ffff9c0f9460, 0x0000ffff9c1393b0,
+0x0000ffff9c13bc60, 0x0000ffff9d4e6130, 0x0000ffff9d53a380, 0x0000ffff9d60d0b0,
+0x0000ffff9d630540, 0x0000ffff9d634ed0, 0x0000ffff9d635d70, 0x0000ffff9d6377f0,
+0x0000ffff9d638a90, 0x0000ffff9d791f20, 0x0000ffff9d795260, 0x0000fffedc0026c0,
+0x0000fffee0001580, 0x0000fffedc004820, 0x0000ffff9d81e150, 0x0000fffecc0051e0,
+0x0000fffebc057fc0, 0x0000fffebc056e00, 0x0000fffebc05c300, 0x0000fffebc05d3b0,
+0x0000fffebc05e670, 0x0000fffebc05fd30, 0x0000fffebc0613f0, 0x0000fffebc062ac0,
+0x0000fffebc064190, 0x0000fffebc065720, 0x0000fffebc07e510, 0x0000ffff9d859650,
+0x0000ffff9d85b050, 0x0000ffff9d8ab7f0, 0x0000ffff9d9c6210, 0x0000ffff9d9c7200,
+0x0000ffff9d9c8510, 0x0000ffff9d9c9820, 0x0000ffff9d9ca9c0, 0x0000ffff9d9cbce0,
+0x0000ffff9d9cce80, 0x0000ffff9d9ce020, 0x0000ffff9d9cf440, 0x0000ffff9c032370,
+0x0000fffe800055f0, 0x0000fffe7800f2e0, 0x0000fffe84012640, 0x0000fffe7c00b5c0,
+0x0000fffe8c0069e0, 0x0000aaaad91802e0, 0x0000fffe74008050, 0x0000fffe90007f00,
+0x0000fffe80009a10, 0x0000fffe74009780, 0x0000fffe8000b7b0, 0x0000fffe7c00ff00,
+0x0000fffe8c00f3f0, 0x0000fffe7c011130, 0x0000fffe84014bb0, 0x0000fffe780115d0,
+0x0000fffe7400b040, 0x0000fffe78012da0, 0x0000fffe9000ac80, 0x0000fffe8c010600,
+0x0000aaaad9180e10, 0x0000fffe7c0128d0, 0x0000fffe84016f60, 0x0000fffe8000cd60,
+0x0000fffe7400c820, 0x0000fffe8000e160, 0x0000fffe9000cfc0, 0x0000fffe8c0119e0,
+0x0000aaaad91821a0, 0x0000fffe7c0140b0, 0x0000fffe84018060, 0x0000fffe78014560,
+0x0000fffe7400dc30, 0x0000fffe7400f470, 0x0000fffe9000e3e0, 0x0000fffe8c009d00,
+0x0000fffe8c009140, 0x0000fffe7c0158d0, 0x0000fffe84019720, 0x0000fffe8000f570,
+0x0000fffe8401abc0, 0x0000aaaad9183570, 0x0000fffe7c016d40, 0x0000fffe740108e0,
+0x0000fffe8401c460, 0x0000fffe7c0181e0, 0x0000fffe74011d80, 0x0000fffe7c019a60,
+0x0000fffe8401dd00, 0x0000fffe8c00db60, 0x0000fffe7c01b350, 0x0000aaaad91849c0,
+0x0000fffe8c0162d0, 0x0000fffe7c01c880, 0x0000fffe8c0173e0, 0x0000aaaad9185e80,
+0x0000fffe7c01dd70, 0x0000fffe8c0188e0, 0x0000aaaad91875f0, 0x0000fffe8c01a200,
+0x0000fffe8c01b720, 0x0000aaaad919df60, 0x0000fffe780169c0, 0x0000fffe74014620,
+0x0000fffea00d5510, 0x0000fffea0119320, 0x0000fffe7c024e70, 0x0000ffff0400f9f0,
+0x0000ffff50067d50
+}
+
+"Reference Handler" #9 [51] daemon prio=10 os_prio=0 cpu=36.78ms elapsed=39.06s tid=0x0000ffff9c0f08c0 nid=51 waiting on condition  [0x0000ffff7c9db000]
+   java.lang.Thread.State: RUNNABLE
+	at java.lang.ref.Reference.waitForReferencePendingList(java.base@21.0.13/Native Method)
+	at java.lang.ref.Reference.processPendingReferences(java.base@21.0.13/Reference.java:246)
+	at java.lang.ref.Reference$ReferenceHandler.run(java.base@21.0.13/Reference.java:208)
+
+   Locked ownable synchronizers:
+	- None
+
+"Finalizer" #10 [52] daemon prio=8 os_prio=0 cpu=0.21ms elapsed=39.06s tid=0x0000ffff9c0f1ec0 nid=52 in Object.wait()  [0x0000ffff7c7cd000]
+   java.lang.Thread.State: WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@21.0.13/Native Method)
+	- waiting on <0x0000000689000888> (a java.lang.ref.NativeReferenceQueue$Lock)
+	at java.lang.Object.wait(java.base@21.0.13/Object.java:366)
+	at java.lang.Object.wait(java.base@21.0.13/Object.java:339)
+	at java.lang.ref.NativeReferenceQueue.await(java.base@21.0.13/NativeReferenceQueue.java:48)
+	at java.lang.ref.ReferenceQueue.remove0(java.base@21.0.13/ReferenceQueue.java:158)
+	at java.lang.ref.NativeReferenceQueue.remove(java.base@21.0.13/NativeReferenceQueue.java:89)
+	- locked <0x0000000689000888> (a java.lang.ref.NativeReferenceQueue$Lock)
+	at java.lang.ref.Finalizer$FinalizerThread.run(java.base@21.0.13/Finalizer.java:173)
+
+   Locked ownable synchronizers:
+	- None
+
+"Signal Dispatcher" #11 [53] daemon prio=9 os_prio=0 cpu=0.25ms elapsed=39.06s tid=0x0000ffff9c0f3670 nid=53 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+   Locked ownable synchronizers:
+	- None
+
+"Service Thread" #12 [54] daemon prio=9 os_prio=0 cpu=22.30ms elapsed=39.06s tid=0x0000ffff9c0f4cd0 nid=54 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+   Locked ownable synchronizers:
+	- None
+
+"Monitor Deflation Thread" #13 [55] daemon prio=9 os_prio=0 cpu=8.94ms elapsed=39.06s tid=0x0000ffff9c0f6290 nid=55 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+   Locked ownable synchronizers:
+	- None
+
+"C2 CompilerThread0" #14 [56] daemon prio=9 os_prio=0 cpu=4920.42ms elapsed=39.06s tid=0x0000ffff9c0f7d80 nid=56 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+   No compile task
+
+   Locked ownable synchronizers:
+	- None
+
+"C1 CompilerThread0" #17 [57] daemon prio=9 os_prio=0 cpu=1485.47ms elapsed=39.06s tid=0x0000ffff9c0f9460 nid=57 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+   No compile task
+
+   Locked ownable synchronizers:
+	- None
+
+"Notification Thread" #18 [58] daemon prio=9 os_prio=0 cpu=0.10ms elapsed=39.04s tid=0x0000ffff9c1393b0 nid=58 runnable  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+   Locked ownable synchronizers:
+	- None
+
+"Common-Cleaner" #19 [59] daemon prio=8 os_prio=0 cpu=0.52ms elapsed=39.04s tid=0x0000ffff9c13bc60 nid=59 waiting on condition  [0x0000ffff6d7c5000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x0000000689002040> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(java.base@21.0.13/AbstractQueuedSynchronizer.java:1886)
+	at java.lang.ref.ReferenceQueue.await(java.base@21.0.13/ReferenceQueue.java:71)
+	at java.lang.ref.ReferenceQueue.remove0(java.base@21.0.13/ReferenceQueue.java:143)
+	at java.lang.ref.ReferenceQueue.remove(java.base@21.0.13/ReferenceQueue.java:218)
+	at jdk.internal.ref.CleanerImpl.run(java.base@21.0.13/CleanerImpl.java:140)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+	at jdk.internal.misc.InnocuousThread.run(java.base@21.0.13/InnocuousThread.java:186)
+
+   Locked ownable synchronizers:
+	- None
+
+"scheduler-0" #31 [70] prio=5 os_prio=0 cpu=0.67ms elapsed=37.82s tid=0x0000ffff9d4e6130 nid=70 in Object.wait()  [0x0000ffff0bffe000]
+   java.lang.Thread.State: TIMED_WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@21.0.13/Native Method)
+	- waiting on <no object reference available>
+	at java.lang.Object.wait(java.base@21.0.13/Object.java:366)
+	at coldfusion.scheduling.Scheduler.createRunnable(Scheduler.java:132)
+	- locked <0x000000068ac798a8> (a java.lang.Object)
+	at coldfusion.scheduling.ThreadPool.createRunnable(ThreadPool.java:187)
+	at coldfusion.scheduling.WorkerThread.run(WorkerThread.java:68)
+
+   Locked ownable synchronizers:
+	- None
+
+"Timer-0" #32 [71] prio=5 os_prio=0 cpu=1.43ms elapsed=37.79s tid=0x0000ffff9d53a380 nid=71 in Object.wait()  [0x0000ffff0bdf0000]
+   java.lang.Thread.State: TIMED_WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@21.0.13/Native Method)
+	- waiting on <0x000000068ac80e10> (a java.util.TaskQueue)
+	at java.lang.Object.wait(java.base@21.0.13/Object.java:366)
+	at java.util.TimerThread.mainLoop(java.base@21.0.13/Timer.java:563)
+	- locked <0x000000068ac80e10> (a java.util.TaskQueue)
+	at java.util.TimerThread.run(java.base@21.0.13/Timer.java:516)
+
+   Locked ownable synchronizers:
+	- None
+
+"FelixDispatchQueue" #34 [73] prio=5 os_prio=0 cpu=0.79ms elapsed=37.67s tid=0x0000ffff9d60d0b0 nid=73 in Object.wait()  [0x0000ffff0bbe1000]
+   java.lang.Thread.State: WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@21.0.13/Native Method)
+	- waiting on <0x000000068ac8f960> (a java.util.ArrayList)
+	at java.lang.Object.wait(java.base@21.0.13/Object.java:366)
+	at java.lang.Object.wait(java.base@21.0.13/Object.java:339)
+	at org.apache.felix.framework.EventDispatcher.run(EventDispatcher.java:1122)
+	- locked <0x000000068ac8f960> (a java.util.ArrayList)
+	at org.apache.felix.framework.EventDispatcher.access$000(EventDispatcher.java:54)
+	at org.apache.felix.framework.EventDispatcher$1.run(EventDispatcher.java:102)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"FelixResolver-1" #35 [74] daemon prio=5 os_prio=0 cpu=12.25ms elapsed=37.63s tid=0x0000ffff9d630540 nid=74 waiting on condition  [0x0000ffff0b9d3000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068ac883a8> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(java.base@21.0.13/AbstractQueuedSynchronizer.java:1797)
+	at java.util.concurrent.LinkedBlockingQueue.poll(java.base@21.0.13/LinkedBlockingQueue.java:460)
+	at java.util.concurrent.ThreadPoolExecutor.getTask(java.base@21.0.13/ThreadPoolExecutor.java:1069)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@21.0.13/ThreadPoolExecutor.java:1130)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(java.base@21.0.13/ThreadPoolExecutor.java:642)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"FelixResolver-2" #36 [75] daemon prio=5 os_prio=0 cpu=13.85ms elapsed=37.63s tid=0x0000ffff9d634ed0 nid=75 waiting on condition  [0x0000ffff0b7c5000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068ac883a8> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(java.base@21.0.13/AbstractQueuedSynchronizer.java:1797)
+	at java.util.concurrent.LinkedBlockingQueue.poll(java.base@21.0.13/LinkedBlockingQueue.java:460)
+	at java.util.concurrent.ThreadPoolExecutor.getTask(java.base@21.0.13/ThreadPoolExecutor.java:1069)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@21.0.13/ThreadPoolExecutor.java:1130)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(java.base@21.0.13/ThreadPoolExecutor.java:642)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"FelixResolver-3" #37 [76] daemon prio=5 os_prio=0 cpu=11.25ms elapsed=37.63s tid=0x0000ffff9d635d70 nid=76 waiting on condition  [0x0000ffff0b5b7000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068ac883a8> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(java.base@21.0.13/AbstractQueuedSynchronizer.java:1797)
+	at java.util.concurrent.LinkedBlockingQueue.poll(java.base@21.0.13/LinkedBlockingQueue.java:460)
+	at java.util.concurrent.ThreadPoolExecutor.getTask(java.base@21.0.13/ThreadPoolExecutor.java:1069)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@21.0.13/ThreadPoolExecutor.java:1130)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(java.base@21.0.13/ThreadPoolExecutor.java:642)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"FelixResolver-4" #38 [77] daemon prio=5 os_prio=0 cpu=12.84ms elapsed=37.63s tid=0x0000ffff9d6377f0 nid=77 waiting on condition  [0x0000ffff0b3a9000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068ac883a8> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(java.base@21.0.13/AbstractQueuedSynchronizer.java:1797)
+	at java.util.concurrent.LinkedBlockingQueue.poll(java.base@21.0.13/LinkedBlockingQueue.java:460)
+	at java.util.concurrent.ThreadPoolExecutor.getTask(java.base@21.0.13/ThreadPoolExecutor.java:1069)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@21.0.13/ThreadPoolExecutor.java:1130)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(java.base@21.0.13/ThreadPoolExecutor.java:642)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"FelixResolver-5" #39 [78] daemon prio=5 os_prio=0 cpu=11.84ms elapsed=37.63s tid=0x0000ffff9d638a90 nid=78 waiting on condition  [0x0000ffff0b19b000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068ac883a8> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(java.base@21.0.13/AbstractQueuedSynchronizer.java:1797)
+	at java.util.concurrent.LinkedBlockingQueue.poll(java.base@21.0.13/LinkedBlockingQueue.java:460)
+	at java.util.concurrent.ThreadPoolExecutor.getTask(java.base@21.0.13/ThreadPoolExecutor.java:1069)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@21.0.13/ThreadPoolExecutor.java:1130)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(java.base@21.0.13/ThreadPoolExecutor.java:642)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"FelixFrameworkWiring" #40 [79] daemon prio=5 os_prio=0 cpu=0.18ms elapsed=37.59s tid=0x0000ffff9d791f20 nid=79 in Object.wait()  [0x0000ffff0af8e000]
+   java.lang.Thread.State: WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@21.0.13/Native Method)
+	- waiting on <0x000000068ac88468> (a java.util.ArrayList)
+	at java.lang.Object.wait(java.base@21.0.13/Object.java:366)
+	at java.lang.Object.wait(java.base@21.0.13/Object.java:339)
+	at org.apache.felix.framework.FrameworkWiringImpl.run(FrameworkWiringImpl.java:169)
+	- locked <0x000000068ac88468> (a java.util.ArrayList)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"FelixStartLevel" #41 [80] daemon prio=5 os_prio=0 cpu=78.50ms elapsed=37.59s tid=0x0000ffff9d795260 nid=80 in Object.wait()  [0x0000ffff0ad80000]
+   java.lang.Thread.State: WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@21.0.13/Native Method)
+	- waiting on <0x000000068ac72238> (a java.util.ArrayList)
+	at java.lang.Object.wait(java.base@21.0.13/Object.java:366)
+	at java.lang.Object.wait(java.base@21.0.13/Object.java:339)
+	at org.apache.felix.framework.FrameworkStartLevelImpl.run(FrameworkStartLevelImpl.java:274)
+	- locked <0x000000068ac72238> (a java.util.ArrayList)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"FelixResolver-6" #42 [81] daemon prio=5 os_prio=0 cpu=12.22ms elapsed=37.59s tid=0x0000fffedc0026c0 nid=81 waiting on condition  [0x0000ffff0ab71000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068ac883a8> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(java.base@21.0.13/AbstractQueuedSynchronizer.java:1797)
+	at java.util.concurrent.LinkedBlockingQueue.poll(java.base@21.0.13/LinkedBlockingQueue.java:460)
+	at java.util.concurrent.ThreadPoolExecutor.getTask(java.base@21.0.13/ThreadPoolExecutor.java:1069)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@21.0.13/ThreadPoolExecutor.java:1130)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(java.base@21.0.13/ThreadPoolExecutor.java:642)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"FelixResolver-7" #43 [82] daemon prio=5 os_prio=0 cpu=10.89ms elapsed=37.59s tid=0x0000fffee0001580 nid=82 waiting on condition  [0x0000ffff0a963000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068ac883a8> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(java.base@21.0.13/AbstractQueuedSynchronizer.java:1797)
+	at java.util.concurrent.LinkedBlockingQueue.poll(java.base@21.0.13/LinkedBlockingQueue.java:460)
+	at java.util.concurrent.ThreadPoolExecutor.getTask(java.base@21.0.13/ThreadPoolExecutor.java:1069)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@21.0.13/ThreadPoolExecutor.java:1130)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(java.base@21.0.13/ThreadPoolExecutor.java:642)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"FelixResolver-8" #44 [83] daemon prio=5 os_prio=0 cpu=11.96ms elapsed=37.58s tid=0x0000fffedc004820 nid=83 waiting on condition  [0x0000ffff0a755000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068ac883a8> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(java.base@21.0.13/AbstractQueuedSynchronizer.java:1797)
+	at java.util.concurrent.LinkedBlockingQueue.poll(java.base@21.0.13/LinkedBlockingQueue.java:460)
+	at java.util.concurrent.ThreadPoolExecutor.getTask(java.base@21.0.13/ThreadPoolExecutor.java:1069)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@21.0.13/ThreadPoolExecutor.java:1130)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(java.base@21.0.13/ThreadPoolExecutor.java:642)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"Thread-4" #45 [84] prio=5 os_prio=0 cpu=2.54ms elapsed=37.38s tid=0x0000ffff9d81e150 nid=84 waiting on condition  [0x0000ffff0a547000]
+   java.lang.Thread.State: WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068c699960> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.park(java.base@21.0.13/LockSupport.java:371)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(java.base@21.0.13/AbstractQueuedSynchronizer.java:519)
+	at java.util.concurrent.ForkJoinPool.unmanagedBlock(java.base@21.0.13/ForkJoinPool.java:3780)
+	at java.util.concurrent.ForkJoinPool.managedBlock(java.base@21.0.13/ForkJoinPool.java:3725)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(java.base@21.0.13/AbstractQueuedSynchronizer.java:1746)
+	at java.util.concurrent.LinkedBlockingDeque.takeFirst(java.base@21.0.13/LinkedBlockingDeque.java:485)
+	at java.util.concurrent.LinkedBlockingDeque.take(java.base@21.0.13/LinkedBlockingDeque.java:673)
+	at sun.nio.fs.AbstractWatchService.take(java.base@21.0.13/AbstractWatchService.java:118)
+	at coldfusion.server.felix.FelixUtil$1.run(FelixUtil.java:189)
+
+   Locked ownable synchronizers:
+	- None
+
+"FileSystemWatchService" #46 [85] daemon prio=5 os_prio=0 cpu=0.56ms elapsed=37.38s tid=0x0000fffecc0051e0 nid=85 runnable  [0x0000ffff0a33a000]
+   java.lang.Thread.State: RUNNABLE
+	at sun.nio.fs.LinuxWatchService.poll(java.base@21.0.13/Native Method)
+	at sun.nio.fs.LinuxWatchService$Poller.run(java.base@21.0.13/LinuxWatchService.java:307)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"DefaultQuartzScheduler_Worker-1" #55 [94] prio=5 os_prio=0 cpu=2.16ms elapsed=37.28s tid=0x0000fffebc057fc0 nid=94 in Object.wait()  [0x0000ffff098f4000]
+   java.lang.Thread.State: TIMED_WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@21.0.13/Native Method)
+	- waiting on <no object reference available>
+	at java.lang.Object.wait(java.base@21.0.13/Object.java:366)
+	at org.quartz.simpl.SimpleThreadPool$WorkerThread.run(SimpleThreadPool.java:568)
+	- locked <0x000000068c6a7698> (a java.lang.Object)
+
+   Locked ownable synchronizers:
+	- None
+
+"DefaultQuartzScheduler_Worker-2" #56 [95] prio=5 os_prio=0 cpu=4.50ms elapsed=37.28s tid=0x0000fffebc056e00 nid=95 in Object.wait()  [0x0000ffff09b02000]
+   java.lang.Thread.State: TIMED_WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@21.0.13/Native Method)
+	- waiting on <no object reference available>
+	at java.lang.Object.wait(java.base@21.0.13/Object.java:366)
+	at org.quartz.simpl.SimpleThreadPool$WorkerThread.run(SimpleThreadPool.java:568)
+	- locked <0x000000068c69d0a8> (a java.lang.Object)
+
+   Locked ownable synchronizers:
+	- None
+
+"DefaultQuartzScheduler_Worker-3" #57 [96] prio=5 os_prio=0 cpu=7.16ms elapsed=37.28s tid=0x0000fffebc05c300 nid=96 in Object.wait()  [0x0000ffff096e6000]
+   java.lang.Thread.State: TIMED_WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@21.0.13/Native Method)
+	- waiting on <no object reference available>
+	at java.lang.Object.wait(java.base@21.0.13/Object.java:366)
+	at org.quartz.simpl.SimpleThreadPool$WorkerThread.run(SimpleThreadPool.java:568)
+	- locked <0x000000068c6aade8> (a java.lang.Object)
+
+   Locked ownable synchronizers:
+	- None
+
+"DefaultQuartzScheduler_Worker-4" #58 [97] prio=5 os_prio=0 cpu=1.83ms elapsed=37.28s tid=0x0000fffebc05d3b0 nid=97 in Object.wait()  [0x0000ffff094d8000]
+   java.lang.Thread.State: TIMED_WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@21.0.13/Native Method)
+	- waiting on <no object reference available>
+	at java.lang.Object.wait(java.base@21.0.13/Object.java:366)
+	at org.quartz.simpl.SimpleThreadPool$WorkerThread.run(SimpleThreadPool.java:568)
+	- locked <0x000000068c6a0818> (a java.lang.Object)
+
+   Locked ownable synchronizers:
+	- None
+
+"DefaultQuartzScheduler_Worker-5" #59 [98] prio=5 os_prio=0 cpu=3.65ms elapsed=37.28s tid=0x0000fffebc05e670 nid=98 in Object.wait()  [0x0000ffff092ca000]
+   java.lang.Thread.State: TIMED_WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@21.0.13/Native Method)
+	- waiting on <no object reference available>
+	at java.lang.Object.wait(java.base@21.0.13/Object.java:366)
+	at org.quartz.simpl.SimpleThreadPool$WorkerThread.run(SimpleThreadPool.java:568)
+	- locked <0x000000068c6aae88> (a java.lang.Object)
+
+   Locked ownable synchronizers:
+	- None
+
+"DefaultQuartzScheduler_Worker-6" #60 [99] prio=5 os_prio=0 cpu=10.02ms elapsed=37.28s tid=0x0000fffebc05fd30 nid=99 in Object.wait()  [0x0000ffff090bc000]
+   java.lang.Thread.State: TIMED_WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@21.0.13/Native Method)
+	- waiting on <no object reference available>
+	at java.lang.Object.wait(java.base@21.0.13/Object.java:366)
+	at org.quartz.simpl.SimpleThreadPool$WorkerThread.run(SimpleThreadPool.java:568)
+	- locked <0x000000068c6a77a8> (a java.lang.Object)
+
+   Locked ownable synchronizers:
+	- None
+
+"DefaultQuartzScheduler_Worker-7" #61 [100] prio=5 os_prio=0 cpu=2.04ms elapsed=37.28s tid=0x0000fffebc0613f0 nid=100 in Object.wait()  [0x0000ffff08eae000]
+   java.lang.Thread.State: TIMED_WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@21.0.13/Native Method)
+	- waiting on <no object reference available>
+	at java.lang.Object.wait(java.base@21.0.13/Object.java:366)
+	at org.quartz.simpl.SimpleThreadPool$WorkerThread.run(SimpleThreadPool.java:568)
+	- locked <0x000000068c69d148> (a java.lang.Object)
+
+   Locked ownable synchronizers:
+	- None
+
+"DefaultQuartzScheduler_Worker-8" #62 [101] prio=5 os_prio=0 cpu=9.62ms elapsed=37.28s tid=0x0000fffebc062ac0 nid=101 in Object.wait()  [0x0000ffff08ca0000]
+   java.lang.Thread.State: TIMED_WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@21.0.13/Native Method)
+	- waiting on <no object reference available>
+	at java.lang.Object.wait(java.base@21.0.13/Object.java:366)
+	at org.quartz.simpl.SimpleThreadPool$WorkerThread.run(SimpleThreadPool.java:568)
+	- locked <0x000000068c6a08b8> (a java.lang.Object)
+
+   Locked ownable synchronizers:
+	- None
+
+"DefaultQuartzScheduler_Worker-9" #63 [102] prio=5 os_prio=0 cpu=9.09ms elapsed=37.28s tid=0x0000fffebc064190 nid=102 in Object.wait()  [0x0000ffff08a92000]
+   java.lang.Thread.State: TIMED_WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@21.0.13/Native Method)
+	- waiting on <no object reference available>
+	at java.lang.Object.wait(java.base@21.0.13/Object.java:366)
+	at org.quartz.simpl.SimpleThreadPool$WorkerThread.run(SimpleThreadPool.java:568)
+	- locked <0x000000068c6aaf28> (a java.lang.Object)
+
+   Locked ownable synchronizers:
+	- None
+
+"DefaultQuartzScheduler_Worker-10" #64 [103] prio=5 os_prio=0 cpu=4.32ms elapsed=37.28s tid=0x0000fffebc065720 nid=103 in Object.wait()  [0x0000ffff08884000]
+   java.lang.Thread.State: TIMED_WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@21.0.13/Native Method)
+	- waiting on <no object reference available>
+	at java.lang.Object.wait(java.base@21.0.13/Object.java:366)
+	at org.quartz.simpl.SimpleThreadPool$WorkerThread.run(SimpleThreadPool.java:568)
+	- locked <0x000000068c6a4138> (a java.lang.Object)
+
+   Locked ownable synchronizers:
+	- None
+
+"DefaultQuartzScheduler_QuartzSchedulerThread" #65 [104] prio=5 os_prio=0 cpu=0.60ms elapsed=37.27s tid=0x0000fffebc07e510 nid=104 in Object.wait()  [0x0000ffff08676000]
+   java.lang.Thread.State: TIMED_WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@21.0.13/Native Method)
+	- waiting on <no object reference available>
+	at java.lang.Object.wait(java.base@21.0.13/Object.java:366)
+	at org.quartz.core.QuartzSchedulerThread.run(QuartzSchedulerThread.java:438)
+	- locked <0x000000068c69d200> (a java.lang.Object)
+
+   Locked ownable synchronizers:
+	- None
+
+"pool-5-thread-1" #66 [105] prio=5 os_prio=0 cpu=0.13ms elapsed=37.13s tid=0x0000ffff9d859650 nid=105 waiting on condition  [0x0000ffff09f1d000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068c6a7830> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(java.base@21.0.13/AbstractQueuedSynchronizer.java:1797)
+	at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(java.base@21.0.13/ScheduledThreadPoolExecutor.java:1182)
+	at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(java.base@21.0.13/ScheduledThreadPoolExecutor.java:899)
+	at java.util.concurrent.ThreadPoolExecutor.getTask(java.base@21.0.13/ThreadPoolExecutor.java:1070)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@21.0.13/ThreadPoolExecutor.java:1130)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(java.base@21.0.13/ThreadPoolExecutor.java:642)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"pool-6-thread-1" #67 [106] prio=5 os_prio=0 cpu=0.17ms elapsed=37.13s tid=0x0000ffff9d85b050 nid=106 waiting on condition  [0x0000ffff09d0f000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068c6a0940> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos(java.base@21.0.13/AbstractQueuedSynchronizer.java:1797)
+	at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(java.base@21.0.13/ScheduledThreadPoolExecutor.java:1182)
+	at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(java.base@21.0.13/ScheduledThreadPoolExecutor.java:899)
+	at java.util.concurrent.ThreadPoolExecutor.getTask(java.base@21.0.13/ThreadPoolExecutor.java:1070)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@21.0.13/ThreadPoolExecutor.java:1130)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(java.base@21.0.13/ThreadPoolExecutor.java:642)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"StopMonitor" #68 [107] daemon prio=5 os_prio=0 cpu=0.67ms elapsed=37.03s tid=0x0000ffff9d8ab7f0 nid=107 runnable  [0x0000ffff0a12b000]
+   java.lang.Thread.State: RUNNABLE
+	at sun.nio.ch.Net.accept(java.base@21.0.13/Native Method)
+	at sun.nio.ch.NioSocketImpl.accept(java.base@21.0.13/NioSocketImpl.java:748)
+	at java.net.ServerSocket.implAccept(java.base@21.0.13/ServerSocket.java:698)
+	at java.net.ServerSocket.platformImplAccept(java.base@21.0.13/ServerSocket.java:663)
+	at java.net.ServerSocket.implAccept(java.base@21.0.13/ServerSocket.java:639)
+	at java.net.ServerSocket.implAccept(java.base@21.0.13/ServerSocket.java:585)
+	at java.net.ServerSocket.accept(java.base@21.0.13/ServerSocket.java:543)
+	at runwar.StopMonitor.run(StopMonitor.java:45)
+
+   Locked ownable synchronizers:
+	- <0x000000068d1b7330> (a java.util.concurrent.locks.ReentrantLock$NonfairSync)
+
+"XNIO-1 I/O-1" #70 [108] prio=5 os_prio=0 cpu=827.37ms elapsed=36.95s tid=0x0000ffff9d9c6210 nid=108 runnable  [0x0000ffff08468000]
+   java.lang.Thread.State: RUNNABLE
+	at sun.nio.ch.EPoll.wait(java.base@21.0.13/Native Method)
+	at sun.nio.ch.EPollSelectorImpl.doSelect(java.base@21.0.13/EPollSelectorImpl.java:121)
+	at sun.nio.ch.SelectorImpl.lockAndDoSelect(java.base@21.0.13/SelectorImpl.java:130)
+	- locked <0x000000068b979078> (a sun.nio.ch.Util$2)
+	- locked <0x000000068b979028> (a sun.nio.ch.EPollSelectorImpl)
+	at sun.nio.ch.SelectorImpl.select(java.base@21.0.13/SelectorImpl.java:147)
+	at org.xnio.nio.WorkerThread.run(WorkerThread.java:544)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 I/O-2" #71 [109] prio=5 os_prio=0 cpu=836.11ms elapsed=36.95s tid=0x0000ffff9d9c7200 nid=109 runnable  [0x0000ffff0825a000]
+   java.lang.Thread.State: RUNNABLE
+	at sun.nio.ch.EPoll.wait(java.base@21.0.13/Native Method)
+	at sun.nio.ch.EPollSelectorImpl.doSelect(java.base@21.0.13/EPollSelectorImpl.java:121)
+	at sun.nio.ch.SelectorImpl.lockAndDoSelect(java.base@21.0.13/SelectorImpl.java:130)
+	- locked <0x000000068b9b7918> (a sun.nio.ch.Util$2)
+	- locked <0x000000068b9b78c8> (a sun.nio.ch.EPollSelectorImpl)
+	at sun.nio.ch.SelectorImpl.select(java.base@21.0.13/SelectorImpl.java:147)
+	at org.xnio.nio.WorkerThread.run(WorkerThread.java:544)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 I/O-3" #72 [110] prio=5 os_prio=0 cpu=858.64ms elapsed=36.95s tid=0x0000ffff9d9c8510 nid=110 runnable  [0x0000fffe8bffe000]
+   java.lang.Thread.State: RUNNABLE
+	at sun.nio.ch.EPoll.wait(java.base@21.0.13/Native Method)
+	at sun.nio.ch.EPollSelectorImpl.doSelect(java.base@21.0.13/EPollSelectorImpl.java:121)
+	at sun.nio.ch.SelectorImpl.lockAndDoSelect(java.base@21.0.13/SelectorImpl.java:130)
+	- locked <0x000000068b998560> (a sun.nio.ch.Util$2)
+	- locked <0x000000068b998510> (a sun.nio.ch.EPollSelectorImpl)
+	at sun.nio.ch.SelectorImpl.select(java.base@21.0.13/SelectorImpl.java:147)
+	at org.xnio.nio.WorkerThread.run(WorkerThread.java:544)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 I/O-4" #73 [111] prio=5 os_prio=0 cpu=833.38ms elapsed=36.95s tid=0x0000ffff9d9c9820 nid=111 runnable  [0x0000fffe8bdf0000]
+   java.lang.Thread.State: RUNNABLE
+	at sun.nio.ch.EPoll.wait(java.base@21.0.13/Native Method)
+	at sun.nio.ch.EPollSelectorImpl.doSelect(java.base@21.0.13/EPollSelectorImpl.java:121)
+	at sun.nio.ch.SelectorImpl.lockAndDoSelect(java.base@21.0.13/SelectorImpl.java:130)
+	- locked <0x000000068b9f61b8> (a sun.nio.ch.Util$2)
+	- locked <0x000000068b9f6168> (a sun.nio.ch.EPollSelectorImpl)
+	at sun.nio.ch.SelectorImpl.select(java.base@21.0.13/SelectorImpl.java:147)
+	at org.xnio.nio.WorkerThread.run(WorkerThread.java:544)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 I/O-5" #74 [112] prio=5 os_prio=0 cpu=834.41ms elapsed=36.95s tid=0x0000ffff9d9ca9c0 nid=112 runnable  [0x0000fffe8bbe2000]
+   java.lang.Thread.State: RUNNABLE
+	at sun.nio.ch.EPoll.wait(java.base@21.0.13/Native Method)
+	at sun.nio.ch.EPollSelectorImpl.doSelect(java.base@21.0.13/EPollSelectorImpl.java:121)
+	at sun.nio.ch.SelectorImpl.lockAndDoSelect(java.base@21.0.13/SelectorImpl.java:130)
+	- locked <0x000000068b9d6d68> (a sun.nio.ch.Util$2)
+	- locked <0x000000068b9d6d18> (a sun.nio.ch.EPollSelectorImpl)
+	at sun.nio.ch.SelectorImpl.select(java.base@21.0.13/SelectorImpl.java:147)
+	at org.xnio.nio.WorkerThread.run(WorkerThread.java:544)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 I/O-6" #75 [113] prio=5 os_prio=0 cpu=829.96ms elapsed=36.95s tid=0x0000ffff9d9cbce0 nid=113 runnable  [0x0000fffe8b9d4000]
+   java.lang.Thread.State: RUNNABLE
+	at sun.nio.ch.EPoll.wait(java.base@21.0.13/Native Method)
+	at sun.nio.ch.EPollSelectorImpl.doSelect(java.base@21.0.13/EPollSelectorImpl.java:121)
+	at sun.nio.ch.SelectorImpl.lockAndDoSelect(java.base@21.0.13/SelectorImpl.java:130)
+	- locked <0x000000068b998758> (a sun.nio.ch.Util$2)
+	- locked <0x000000068b998708> (a sun.nio.ch.EPollSelectorImpl)
+	at sun.nio.ch.SelectorImpl.select(java.base@21.0.13/SelectorImpl.java:147)
+	at org.xnio.nio.WorkerThread.run(WorkerThread.java:544)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 I/O-7" #76 [114] prio=5 os_prio=0 cpu=846.75ms elapsed=36.95s tid=0x0000ffff9d9cce80 nid=114 runnable  [0x0000fffe8b7c6000]
+   java.lang.Thread.State: RUNNABLE
+	at sun.nio.ch.EPoll.wait(java.base@21.0.13/Native Method)
+	at sun.nio.ch.EPollSelectorImpl.doSelect(java.base@21.0.13/EPollSelectorImpl.java:121)
+	at sun.nio.ch.SelectorImpl.lockAndDoSelect(java.base@21.0.13/SelectorImpl.java:130)
+	- locked <0x000000068b9792e0> (a sun.nio.ch.Util$2)
+	- locked <0x000000068b979290> (a sun.nio.ch.EPollSelectorImpl)
+	at sun.nio.ch.SelectorImpl.select(java.base@21.0.13/SelectorImpl.java:147)
+	at org.xnio.nio.WorkerThread.run(WorkerThread.java:544)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 I/O-8" #77 [115] prio=5 os_prio=0 cpu=876.34ms elapsed=36.95s tid=0x0000ffff9d9ce020 nid=115 runnable  [0x0000fffe8b5b8000]
+   java.lang.Thread.State: RUNNABLE
+	at sun.nio.ch.EPoll.wait(java.base@21.0.13/Native Method)
+	at sun.nio.ch.EPollSelectorImpl.doSelect(java.base@21.0.13/EPollSelectorImpl.java:121)
+	at sun.nio.ch.SelectorImpl.lockAndDoSelect(java.base@21.0.13/SelectorImpl.java:130)
+	- locked <0x000000068b9f63e8> (a sun.nio.ch.Util$2)
+	- locked <0x000000068b9f6398> (a sun.nio.ch.EPollSelectorImpl)
+	at sun.nio.ch.SelectorImpl.select(java.base@21.0.13/SelectorImpl.java:142)
+	at org.xnio.nio.WorkerThread.run(WorkerThread.java:563)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 Accept" #78 [116] prio=5 os_prio=0 cpu=2277.71ms elapsed=36.95s tid=0x0000ffff9d9cf440 nid=116 runnable  [0x0000fffe8b3aa000]
+   java.lang.Thread.State: RUNNABLE
+	at sun.nio.ch.EPoll.wait(java.base@21.0.13/Native Method)
+	at sun.nio.ch.EPollSelectorImpl.doSelect(java.base@21.0.13/EPollSelectorImpl.java:121)
+	at sun.nio.ch.SelectorImpl.lockAndDoSelect(java.base@21.0.13/SelectorImpl.java:130)
+	- locked <0x000000068b9d7028> (a sun.nio.ch.Util$2)
+	- locked <0x000000068b9d6fd8> (a sun.nio.ch.EPollSelectorImpl)
+	at sun.nio.ch.SelectorImpl.select(java.base@21.0.13/SelectorImpl.java:147)
+	at org.xnio.nio.WorkerThread.run(WorkerThread.java:544)
+
+   Locked ownable synchronizers:
+	- None
+
+"DestroyJavaVM" #79 [43] prio=5 os_prio=0 cpu=1637.95ms elapsed=36.95s tid=0x0000ffff9c032370 nid=43 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-2" #80 [117] prio=5 os_prio=0 cpu=828.78ms elapsed=36.91s tid=0x0000fffe800055f0 nid=117 waiting on condition  [0x0000fffe8b19c000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-3" #81 [118] prio=5 os_prio=0 cpu=918.82ms elapsed=36.91s tid=0x0000fffe7800f2e0 nid=118 waiting on condition  [0x0000fffe8af8e000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-4" #82 [119] prio=5 os_prio=0 cpu=868.97ms elapsed=36.91s tid=0x0000fffe84012640 nid=119 waiting on condition  [0x0000fffe8ad80000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-5" #83 [120] prio=5 os_prio=0 cpu=869.26ms elapsed=36.91s tid=0x0000fffe7c00b5c0 nid=120 waiting on condition  [0x0000fffe8ab72000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-6" #84 [121] prio=5 os_prio=0 cpu=852.21ms elapsed=36.91s tid=0x0000fffe8c0069e0 nid=121 waiting on condition  [0x0000fffe8a964000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-7" #85 [122] prio=5 os_prio=0 cpu=864.31ms elapsed=36.91s tid=0x0000aaaad91802e0 nid=122 waiting on condition  [0x0000fffe8a756000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-8" #86 [123] prio=5 os_prio=0 cpu=838.68ms elapsed=36.91s tid=0x0000fffe74008050 nid=123 waiting on condition  [0x0000fffe8a548000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-9" #87 [124] prio=5 os_prio=0 cpu=862.95ms elapsed=36.91s tid=0x0000fffe90007f00 nid=124 waiting on condition  [0x0000fffe8a33a000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-10" #88 [125] prio=5 os_prio=0 cpu=1032.23ms elapsed=36.91s tid=0x0000fffe80009a10 nid=125 waiting on condition  [0x0000fffe8a12c000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-16" #94 [126] prio=5 os_prio=0 cpu=877.69ms elapsed=36.91s tid=0x0000fffe74009780 nid=126 waiting on condition  [0x0000fffe89f1e000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-17" #95 [127] prio=5 os_prio=0 cpu=859.06ms elapsed=36.91s tid=0x0000fffe8000b7b0 nid=127 waiting on condition  [0x0000fffe89d10000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-13" #91 [128] prio=5 os_prio=0 cpu=834.96ms elapsed=36.91s tid=0x0000fffe7c00ff00 nid=128 waiting on condition  [0x0000fffe89b02000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-14" #92 [129] prio=5 os_prio=0 cpu=850.19ms elapsed=36.91s tid=0x0000fffe8c00f3f0 nid=129 waiting on condition  [0x0000fffe898f4000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-21" #99 [130] prio=5 os_prio=0 cpu=896.14ms elapsed=36.91s tid=0x0000fffe7c011130 nid=130 waiting on condition  [0x0000fffe896e6000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-11" #89 [131] prio=5 os_prio=0 cpu=887.07ms elapsed=36.90s tid=0x0000fffe84014bb0 nid=131 waiting on condition  [0x0000fffe894d8000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-12" #90 [132] prio=5 os_prio=0 cpu=888.91ms elapsed=36.90s tid=0x0000fffe780115d0 nid=132 waiting on condition  [0x0000fffe892ca000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-18" #96 [133] prio=5 os_prio=0 cpu=847.88ms elapsed=36.90s tid=0x0000fffe7400b040 nid=133 waiting on condition  [0x0000fffe890bc000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-25" #103 [134] prio=5 os_prio=0 cpu=875.23ms elapsed=36.90s tid=0x0000fffe78012da0 nid=134 waiting on condition  [0x0000fffe88eae000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-20" #98 [135] prio=5 os_prio=0 cpu=842.00ms elapsed=36.90s tid=0x0000fffe9000ac80 nid=135 waiting on condition  [0x0000fffe88ca0000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-22" #100 [136] prio=5 os_prio=0 cpu=821.95ms elapsed=36.90s tid=0x0000fffe8c010600 nid=136 waiting on condition  [0x0000fffe88a92000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-15" #93 [137] prio=5 os_prio=0 cpu=847.44ms elapsed=36.90s tid=0x0000aaaad9180e10 nid=137 waiting on condition  [0x0000fffe88884000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-23" #101 [138] prio=5 os_prio=0 cpu=869.96ms elapsed=36.90s tid=0x0000fffe7c0128d0 nid=138 waiting on condition  [0x0000fffe88676000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-24" #102 [139] prio=5 os_prio=0 cpu=880.29ms elapsed=36.90s tid=0x0000fffe84016f60 nid=139 waiting on condition  [0x0000fffe88468000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-19" #97 [140] prio=5 os_prio=0 cpu=910.61ms elapsed=36.90s tid=0x0000fffe8000cd60 nid=140 waiting on condition  [0x0000fffe8825a000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-26" #104 [141] prio=5 os_prio=0 cpu=867.63ms elapsed=36.90s tid=0x0000fffe7400c820 nid=141 waiting on condition  [0x0000fffe73ffe000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-33" #111 [142] prio=5 os_prio=0 cpu=842.88ms elapsed=36.90s tid=0x0000fffe8000e160 nid=142 waiting on condition  [0x0000fffe73df0000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-28" #106 [143] prio=5 os_prio=0 cpu=811.92ms elapsed=36.90s tid=0x0000fffe9000cfc0 nid=143 waiting on condition  [0x0000fffe73be2000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-29" #107 [144] prio=5 os_prio=0 cpu=823.62ms elapsed=36.90s tid=0x0000fffe8c0119e0 nid=144 waiting on condition  [0x0000fffe739d4000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-30" #108 [145] prio=5 os_prio=0 cpu=852.91ms elapsed=36.90s tid=0x0000aaaad91821a0 nid=145 waiting on condition  [0x0000fffe737c6000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-31" #109 [146] prio=5 os_prio=0 cpu=852.29ms elapsed=36.90s tid=0x0000fffe7c0140b0 nid=146 waiting on condition  [0x0000fffe735b8000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-32" #110 [147] prio=5 os_prio=0 cpu=825.92ms elapsed=36.90s tid=0x0000fffe84018060 nid=147 waiting on condition  [0x0000fffe733aa000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-27" #105 [148] prio=5 os_prio=0 cpu=856.67ms elapsed=36.90s tid=0x0000fffe78014560 nid=148 waiting on condition  [0x0000fffe7319c000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-34" #112 [149] prio=5 os_prio=0 cpu=822.09ms elapsed=36.90s tid=0x0000fffe7400dc30 nid=149 waiting on condition  [0x0000fffe72f8e000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-41" #119 [150] prio=5 os_prio=0 cpu=843.72ms elapsed=36.90s tid=0x0000fffe7400f470 nid=150 waiting on condition  [0x0000fffe72d80000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-36" #114 [151] prio=5 os_prio=0 cpu=854.89ms elapsed=36.90s tid=0x0000fffe9000e3e0 nid=151 waiting on condition  [0x0000fffe72b72000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-37" #115 [152] prio=5 os_prio=0 cpu=872.00ms elapsed=36.90s tid=0x0000fffe8c009d00 nid=152 waiting on condition  [0x0000fffe72964000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-43" #121 [153] prio=5 os_prio=0 cpu=907.49ms elapsed=36.90s tid=0x0000fffe8c009140 nid=153 waiting on condition  [0x0000fffe72756000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-39" #117 [154] prio=5 os_prio=0 cpu=878.91ms elapsed=36.90s tid=0x0000fffe7c0158d0 nid=154 waiting on condition  [0x0000fffe72548000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-40" #118 [155] prio=5 os_prio=0 cpu=818.17ms elapsed=36.90s tid=0x0000fffe84019720 nid=155 waiting on condition  [0x0000fffe7233a000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-35" #113 [156] prio=5 os_prio=0 cpu=886.35ms elapsed=36.90s tid=0x0000fffe8000f570 nid=156 waiting on condition  [0x0000fffe7212c000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-45" #123 [157] prio=5 os_prio=0 cpu=856.51ms elapsed=36.90s tid=0x0000fffe8401abc0 nid=157 waiting on condition  [0x0000fffe71f1e000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-38" #116 [158] prio=5 os_prio=0 cpu=848.29ms elapsed=36.90s tid=0x0000aaaad9183570 nid=158 waiting on condition  [0x0000fffe71d10000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-44" #122 [159] prio=5 os_prio=0 cpu=902.12ms elapsed=36.90s tid=0x0000fffe7c016d40 nid=159 waiting on condition  [0x0000fffe71b02000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-42" #120 [160] prio=5 os_prio=0 cpu=874.88ms elapsed=36.90s tid=0x0000fffe740108e0 nid=160 waiting on condition  [0x0000fffe718f4000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-46" #124 [161] prio=5 os_prio=0 cpu=861.08ms elapsed=36.90s tid=0x0000fffe8401c460 nid=161 waiting on condition  [0x0000fffe716e6000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-48" #126 [162] prio=5 os_prio=0 cpu=859.46ms elapsed=36.90s tid=0x0000fffe7c0181e0 nid=162 waiting on condition  [0x0000fffe714d8000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-49" #127 [163] prio=5 os_prio=0 cpu=845.82ms elapsed=36.90s tid=0x0000fffe74011d80 nid=163 waiting on condition  [0x0000fffe712ca000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-51" #129 [164] prio=5 os_prio=0 cpu=828.12ms elapsed=36.90s tid=0x0000fffe7c019a60 nid=164 waiting on condition  [0x0000fffe710bc000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-50" #128 [165] prio=5 os_prio=0 cpu=848.36ms elapsed=36.90s tid=0x0000fffe8401dd00 nid=165 waiting on condition  [0x0000fffe70eae000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-52" #130 [166] prio=5 os_prio=0 cpu=836.29ms elapsed=36.90s tid=0x0000fffe8c00db60 nid=166 waiting on condition  [0x0000fffe70ca0000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-53" #131 [167] prio=5 os_prio=0 cpu=861.72ms elapsed=36.90s tid=0x0000fffe7c01b350 nid=167 waiting on condition  [0x0000fffe70a92000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-47" #125 [168] prio=5 os_prio=0 cpu=849.33ms elapsed=36.90s tid=0x0000aaaad91849c0 nid=168 waiting on condition  [0x0000fffe70884000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-54" #132 [169] prio=5 os_prio=0 cpu=841.72ms elapsed=36.90s tid=0x0000fffe8c0162d0 nid=169 waiting on condition  [0x0000fffe70676000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-55" #133 [170] prio=5 os_prio=0 cpu=851.30ms elapsed=36.90s tid=0x0000fffe7c01c880 nid=170 waiting on condition  [0x0000fffe70468000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-56" #134 [171] prio=5 os_prio=0 cpu=868.78ms elapsed=36.90s tid=0x0000fffe8c0173e0 nid=171 waiting on condition  [0x0000fffe7025a000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-57" #135 [172] prio=5 os_prio=0 cpu=883.65ms elapsed=36.90s tid=0x0000aaaad9185e80 nid=172 waiting on condition  [0x0000fffe7004c000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-58" #136 [173] prio=5 os_prio=0 cpu=899.67ms elapsed=36.90s tid=0x0000fffe7c01dd70 nid=173 waiting on condition  [0x0000fffe6fe3e000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-59" #137 [174] prio=5 os_prio=0 cpu=914.05ms elapsed=36.90s tid=0x0000fffe8c0188e0 nid=174 waiting on condition  [0x0000fffe6fc30000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-60" #138 [175] prio=5 os_prio=0 cpu=931.56ms elapsed=36.90s tid=0x0000aaaad91875f0 nid=175 waiting on condition  [0x0000fffe6fa22000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-61" #139 [176] prio=5 os_prio=0 cpu=873.63ms elapsed=36.90s tid=0x0000fffe8c01a200 nid=176 waiting on condition  [0x0000fffe6f814000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-63" #141 [177] prio=5 os_prio=0 cpu=860.49ms elapsed=36.90s tid=0x0000fffe8c01b720 nid=177 waiting on condition  [0x0000fffe6f606000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-62" #140 [178] prio=5 os_prio=0 cpu=821.85ms elapsed=36.90s tid=0x0000aaaad919df60 nid=178 waiting on condition  [0x0000fffe6f3f8000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-64" #142 [179] prio=5 os_prio=0 cpu=889.77ms elapsed=36.85s tid=0x0000fffe780169c0 nid=179 waiting on condition  [0x0000fffe6f1ea000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"XNIO-1 task-65" #143 [180] prio=5 os_prio=0 cpu=831.16ms elapsed=36.84s tid=0x0000fffe74014620 nid=180 waiting on condition  [0x0000fffe6efdc000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068b9b8f10> (a org.jboss.threads.EnhancedQueueExecutor)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at org.jboss.threads.EnhancedQueueExecutor$PoolThreadNode.park(EnhancedQueueExecutor.java:2474)
+	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1659)
+	at org.xnio.XnioWorker$WorkerThreadFactory$1$1.run(XnioWorker.java:1282)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"SafeRegex-watchdog" #144 [181] daemon prio=5 os_prio=0 cpu=19.89ms elapsed=36.71s tid=0x0000fffea00d5510 nid=181 waiting on condition  [0x0000fffe6edcd000]
+   java.lang.Thread.State: WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068c6a7cf8> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.park(java.base@21.0.13/LockSupport.java:371)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block(java.base@21.0.13/AbstractQueuedSynchronizer.java:519)
+	at java.util.concurrent.ForkJoinPool.unmanagedBlock(java.base@21.0.13/ForkJoinPool.java:3780)
+	at java.util.concurrent.ForkJoinPool.managedBlock(java.base@21.0.13/ForkJoinPool.java:3725)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(java.base@21.0.13/AbstractQueuedSynchronizer.java:1746)
+	at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(java.base@21.0.13/ScheduledThreadPoolExecutor.java:1170)
+	at java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(java.base@21.0.13/ScheduledThreadPoolExecutor.java:899)
+	at java.util.concurrent.ThreadPoolExecutor.getTask(java.base@21.0.13/ThreadPoolExecutor.java:1070)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@21.0.13/ThreadPoolExecutor.java:1130)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(java.base@21.0.13/ThreadPoolExecutor.java:642)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"obj-skimmer-app_DsnRepro_repro" #145 [182] daemon prio=5 os_prio=0 cpu=0.08ms elapsed=36.63s tid=0x0000fffea0119320 nid=182 in Object.wait()  [0x0000fffe6ebc0000]
+   java.lang.Thread.State: TIMED_WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@21.0.13/Native Method)
+	- waiting on <0x000000068bbb7428> (a coldfusion.server.j2ee.pool.PoolSkimmerThread)
+	at java.lang.Object.wait(java.base@21.0.13/Object.java:366)
+	at coldfusion.server.j2ee.pool.PoolSkimmerThread.run(PoolSkimmerThread.java:47)
+	- locked <0x000000068bbb7428> (a coldfusion.server.j2ee.pool.PoolSkimmerThread)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- None
+
+"mysql-cj-abandoned-connection-cleanup" #147 [184] daemon prio=5 os_prio=0 cpu=0.94ms elapsed=36.59s tid=0x0000fffe7c024e70 nid=184 waiting on condition  [0x0000fffe6e7a3000]
+   java.lang.Thread.State: TIMED_WAITING (parking)
+	at jdk.internal.misc.Unsafe.park(java.base@21.0.13/Native Method)
+	- parking to wait for  <0x000000068bc31708> (a java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject)
+	at java.util.concurrent.locks.LockSupport.parkNanos(java.base@21.0.13/LockSupport.java:269)
+	at java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(java.base@21.0.13/AbstractQueuedSynchronizer.java:1886)
+	at java.lang.ref.ReferenceQueue.await(java.base@21.0.13/ReferenceQueue.java:71)
+	at java.lang.ref.ReferenceQueue.remove0(java.base@21.0.13/ReferenceQueue.java:143)
+	at java.lang.ref.ReferenceQueue.remove(java.base@21.0.13/ReferenceQueue.java:218)
+	at com.mysql.cj.jdbc.AbandonedConnectionCleanupThread.run(AbandonedConnectionCleanupThread.java:91)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(java.base@21.0.13/ThreadPoolExecutor.java:1144)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(java.base@21.0.13/ThreadPoolExecutor.java:642)
+	at java.lang.Thread.runWith(java.base@21.0.13/Thread.java:1596)
+	at java.lang.Thread.run(java.base@21.0.13/Thread.java:1583)
+
+   Locked ownable synchronizers:
+	- <0x000000068bc31a58> (a java.util.concurrent.ThreadPoolExecutor$Worker)
+
+"scheduler-1" #172 [209] prio=5 os_prio=0 cpu=1.98ms elapsed=27.74s tid=0x0000ffff0400f9f0 nid=209 in Object.wait()  [0x0000ffff6d5b8000]
+   java.lang.Thread.State: TIMED_WAITING (on object monitor)
+	at java.lang.Object.wait0(java.base@21.0.13/Native Method)
+	- waiting on <no object reference available>
+	at java.lang.Object.wait(java.base@21.0.13/Object.java:366)
+	at coldfusion.scheduling.Scheduler.createRunnable(Scheduler.java:132)
+	- locked <0x000000068ac798a8> (a java.lang.Object)
+	at coldfusion.scheduling.ThreadPool.createRunnable(ThreadPool.java:187)
+	at coldfusion.scheduling.WorkerThread.run(WorkerThread.java:68)
+
+   Locked ownable synchronizers:
+	- None
+
+"Attach Listener" #173 [255] daemon prio=9 os_prio=0 cpu=0.38ms elapsed=1.47s tid=0x0000ffff50067d50 nid=255 waiting on condition  [0x0000000000000000]
+   java.lang.Thread.State: RUNNABLE
+
+   Locked ownable synchronizers:
+	- None
+
+"G1 Conc#1" os_prio=0 cpu=121.71ms elapsed=38.39s tid=0x0000ffff70000d10 nid=69 runnable  
+
+"GC Thread#7" os_prio=0 cpu=99.80ms elapsed=38.84s tid=0x0000ffff5400c310 nid=68 runnable  
+
+"GC Thread#6" os_prio=0 cpu=92.17ms elapsed=38.84s tid=0x0000ffff5400b3b0 nid=67 runnable  
+
+"GC Thread#5" os_prio=0 cpu=92.93ms elapsed=38.84s tid=0x0000ffff5400a840 nid=66 runnable  
+
+"GC Thread#4" os_prio=0 cpu=104.93ms elapsed=38.84s tid=0x0000ffff54009d40 nid=65 runnable  
+
+"GC Thread#3" os_prio=0 cpu=103.87ms elapsed=38.84s tid=0x0000ffff54009240 nid=64 runnable  
+
+"GC Thread#2" os_prio=0 cpu=105.25ms elapsed=38.84s tid=0x0000ffff54008740 nid=63 runnable  
+
+"GC Thread#1" os_prio=0 cpu=102.70ms elapsed=38.84s tid=0x0000ffff54007c40 nid=62 runnable  
+
+"VM Thread" os_prio=0 cpu=173.59ms elapsed=39.06s tid=0x0000ffff9c0e7730 nid=50 runnable  
+
+"VM Periodic Task Thread" os_prio=0 cpu=27.83ms elapsed=39.06s tid=0x0000ffff9c0d74a0 nid=49 waiting on condition  
+
+"G1 Service" os_prio=0 cpu=3.69ms elapsed=39.07s tid=0x0000ffff9c0c6d10 nid=48 runnable  
+
+"G1 Refine#0" os_prio=0 cpu=72.87ms elapsed=39.07s tid=0x0000ffff9c0c5d40 nid=47 runnable  
+
+"G1 Conc#0" os_prio=0 cpu=123.54ms elapsed=39.07s tid=0x0000ffff9c065290 nid=46 runnable  
+
+"G1 Main Marker" os_prio=0 cpu=1.59ms elapsed=39.07s tid=0x0000ffff9c0642e0 nid=45 runnable  
+
+"GC Thread#0" os_prio=0 cpu=103.54ms elapsed=39.07s tid=0x0000ffff9c0572a0 nid=44 runnable  
+
+JNI global refs: 18, weak refs: 0
+

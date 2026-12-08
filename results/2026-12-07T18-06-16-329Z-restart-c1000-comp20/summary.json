@@ -1,0 +1,36 @@
+{
+  "runId": "2026-12-07T18-06-16-329Z-restart-c1000-comp20",
+  "opts": {
+    "label": "restart-c1000-comp20",
+    "trials": 50,
+    "concurrency": 1000,
+    "variant": "restart",
+    "stopTimeout": "10",
+    "gate": "none",
+    "readyPattern": "application services are now available|ColdFusion started",
+    "warmMs": 3000,
+    "afterMs": 20000,
+    "quietMs": 5000,
+    "verdictCount": 10,
+    "confirmWaitMs": 60000,
+    "stopOnHit": true,
+    "streak": false,
+    "skipSetup": false,
+    "forensics": true,
+    "heap": true
+  },
+  "tally": {
+    "CLEAN": 43,
+    "TRANSIENT": 7
+  },
+  "attempts": 50,
+  "hits": 0,
+  "hitRate": 0,
+  "hitRate95": [
+    0,
+    0.071
+  ],
+  "longestStreak": 0,
+  "neoChangedInTrials": [],
+  "medianAccepted1s": 1467
+}

@@ -1,0 +1,35 @@
+{
+  "runId": "2026-12-07T16-47-14-324Z-inplace-c1000-comp20",
+  "opts": {
+    "label": "inplace-c1000-comp20",
+    "trials": 10,
+    "concurrency": 1000,
+    "variant": "inplace",
+    "stopTimeout": "10",
+    "gate": "none",
+    "readyPattern": "application services are now available|ColdFusion started",
+    "warmMs": 3000,
+    "afterMs": 20000,
+    "quietMs": 5000,
+    "verdictCount": 10,
+    "confirmWaitMs": 60000,
+    "stopOnHit": false,
+    "streak": false,
+    "skipSetup": false
+  },
+  "tally": {
+    "CLEAN": 6,
+    "PERSISTENT_CONFIRMED": 1,
+    "TRANSIENT": 3
+  },
+  "attempts": 10,
+  "hits": 1,
+  "hitRate": 0.1,
+  "hitRate95": [
+    0.018,
+    0.404
+  ],
+  "longestStreak": 1,
+  "neoChangedInTrials": [],
+  "medianAccepted1s": 1524
+}

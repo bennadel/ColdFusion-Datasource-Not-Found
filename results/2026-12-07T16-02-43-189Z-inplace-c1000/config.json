@@ -1,0 +1,22 @@
+{
+  "opts": {
+    "label": "inplace-c1000",
+    "trials": 10,
+    "concurrency": 1000,
+    "variant": "inplace",
+    "stopTimeout": "10",
+    "gate": "none",
+    "readyPattern": "application services are now available|ColdFusion started",
+    "warmMs": 3000,
+    "afterMs": 20000,
+    "quietMs": 5000,
+    "verdictCount": 10,
+    "confirmWaitMs": 60000,
+    "stopOnHit": false,
+    "streak": false,
+    "skipSetup": false
+  },
+  "env": {
+    "COMPOSE_FILE": "docker-compose.yaml:docker-compose.inplace.yaml"
+  }
+}

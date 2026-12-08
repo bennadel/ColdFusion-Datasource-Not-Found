@@ -9,6 +9,32 @@ The stack mirrors bennadel.com: `ortussolutions/commandbox:jdk21`, `adobe@2025.0
 `FINALIZE_STARTUP` baked into the image, MySQL `8.0.28`. The datasource struct is the
 same as the blog's, with the connection values hard-coded.
 
+## Summary of findings
+
+- **Reproduced 3 times in 490 restarts** (about 0.6%) on ACF 2025.0.14 / Java 21 under load.
+  The most reliable settings so far are the hit-1/hit-3 ones: full container restart,
+  concurrency 200, `--gate ready-log` (3 hits are too few to rank settings).
+- **The failure starts at the very first `onApplicationStart()` in the new JVM.** Its first
+  query throws `Datasource repro could not be found` (37-66ms after start). Every later start
+  fails the same way, tens of thousands of times, even though every request sets
+  `this.datasources` again. No request ever succeeds in that JVM.
+- **ColdFusion never creates the per-application datasource in the failing JVM.** Compared
+  with a healthy JVM, the broken one has zero `CFDataSource`, `DataSourceDef`,
+  `JRunDataSource` and `JDBCPool` objects, zero MySQL driver objects, and no
+  `app_DsnRepro_repro` (CF's internal per-app datasource name) anywhere in the heap.
+  `getApplicationMetadata()` still lists the datasource.
+- **The broken state belongs to the application object, not the server.** A second app with a
+  different name and the same datasource definition works in the same JVM. Touching
+  `Application.cfc` does not recover; `applicationStop()` does (workaround).
+- **No CFML-visible trigger.** Timing and overlap of concurrent pseudo-constructors,
+  concurrency 200-2000, 1 CPU, slow or failing first starts (forced) did not raise the rate.
+  See [Hit comparison](#hit-comparison-both-hits-vs-327-clean-trials) and
+  [Hit 3](#hit-3-2026-12-08-heap-and-histogram-show-the-datasource-was-never-created).
+
+Evidence per hit is under `results/` (forensics folders and `.gz` copies of the raw logs and
+events). Heap dumps are not in the repository because they contain Adobe code; they are kept
+locally and are available on request.
+
 ## Layout
 
 ```
@@ -22,6 +48,7 @@ cfml/app/core/Widget.cfc        Stand-in for the blog's Injector/Logger (CFC com
 load/load.mjs                   Load generator (runs inside the load container)
 bin/trial.mjs                   Trial orchestrator (runs on the host)
 bin/forensics.sh                Evidence capture while a persistent failure is live
+bin/analysis/                   Ad-hoc event analysis (tl.py timeline, cmp.py per-trial start #1 metrics, win.py overlap windows)
 results/                        One directory per run (bulk raw files git-ignored)
 ```
 
@@ -104,6 +131,8 @@ These are read at runtime by `Application.cfc`. Changing them needs a container 
 | `REPRO_REQUEST_TIMEOUT` | 20 | `cfsetting requestTimeout` |
 | `REPRO_START_SLEEP_BEFORE_MS` / `_AFTER_MS` | 0 | Sleep before or after the query in `onApplicationStart()` |
 | `REPRO_START_COMPONENTS` | 1 | Number of CFCs instantiated before the query |
+| `REPRO_START_SQL_SLEEP_MS` | 0 | `SELECT SLEEP()` through the app datasource, before the settings query in `onApplicationStart()` |
+| `REPRO_START_SQL_SLEEP_STARTS` | 1 | Only the first N starts per JVM run the SQL sleep |
 | `REPRO_INDUCE_START_FAILURES` | 0 | The first N starts in each JVM throw |
 | `REPRO_INDUCE_START_FAILURES_AT` | before | `before` or `after` the query |
 
@@ -173,6 +202,61 @@ Evidence from the events and forensics:
   This suggests a production recovery that doesn't need a service restart.
 - **No `neo-*.xml` file changed**, so nothing was persisted to disk.
 
+### Hit comparison (both hits vs 327 clean trials)
+
+- **The very first `onApplicationStart()` query in the new JVM fails.** In both hits, start #1
+  threw "Datasource repro could not be found" (37ms and 66ms after it began). No start, and no
+  request, ever succeeded in that JVM. Across all 327 clean trials, start #1 never failed except
+  when the failure was induced. So the app's datasource is missing from the start; it is not a
+  working datasource that later breaks.
+- **Every later start fails the same way**, even though each request runs the pseudo-constructor
+  (`this.datasources`) again: 39,705 and 23,286 failed starts. Only `applicationStop()` (a new
+  application object) recovers.
+- **Overlap with other requests' pseudo-constructors does not separate hits from clean trials.**
+  At the moment start #1 began, 3 and 9 other requests were inside the pseudo-constructor, and
+  12/15 and 11/20 pseudo-constructors began/ended while it ran. Clean trials have the same overlap
+  (median 4 pseudo-constructors begun while start #1 ran, 90th percentile 16; up to 11 in flight).
+  The hits sit inside the normal range on every timing measure: time from the first
+  pseudo-constructor's end to start #1, and pseudo-constructor ends 10ms before and 0-10ms and
+  0-40ms after start #1 began. The hit 1 value for 0-10ms after (15 vs median 6) is the only
+  outlier, and hit 2 (7) is not.
+- **Nothing else stands out.** Start #1 ran on request 8 in hit 1 and request 1 in hit 2
+  (clean trials vary the same way). The old JVM's shutdown differed (hit 1: unloaded,
+  container restart; hit 2: under load, in-place).
+- **Conclusion:** the deciding event is inside ColdFusion, between start #1 beginning and its
+  first datasource lookup (sub-millisecond to tens of ms), below what CFML probes can see. The
+  next hit's automatic heap dump (`--forensics`, on by default) is the best evidence for
+  where the per-application datasource registration went.
+
+### Hit 3 (2026-12-08): heap and histogram show the datasource was never created
+
+Run `rerun-hit1-readylog-c200` (the hit-1 settings: `restart`, concurrency 200,
+`--gate ready-log`, `--stop-timeout 5`, all `REPRO_*` defaults) hit on trial 166 of 166.
+Evidence: `results/2026-12-08T10-42-35-995Z-rerun-hit1-readylog-c200/trial-166-forensics/`,
+healthy baseline in `trial-01-baseline-forensics/`.
+
+- Same shape as hits 1 and 2: start #1 (request 2) failed 39ms after it began, and every
+  start after it failed (about 28,000). Touching `Application.cfc` did not recover it;
+  `applicationStop()` did. The forensics app (different name, same definition) queried fine.
+- **The broken JVM never created the per-application datasource.** The class histogram,
+  taken before any recovery step, compared with the healthy baseline:
+
+  | Class | Healthy | Broken |
+  |---|---|---|
+  | `coldfusion.sql.CFDataSource` | 1 | 0 |
+  | `coldfusion.sql.DataSourceDef` | 1 | 0 |
+  | `coldfusion.server.j2ee.sql.JRunDataSource` | 1 | 0 |
+  | `coldfusion.server.j2ee.sql.pool.JDBCPool` / `JDBCManager` | 1 / 1 | 0 / 0 |
+  | `com.mysql.cj.jdbc.ConnectionImpl` | 22 | 0 |
+  | any `com.mysql.cj.*` object (driver never initialized) | many | 0 |
+
+- The string `app_DsnRepro_repro` (CF's internal name for the per-app datasource) occurs
+  in the healthy heap and does not occur anywhere in the broken heap.
+- `server.log` for the failing boot is identical (same lines) to the boots before it.
+- So this is not a registration that was made and then lost. ColdFusion skipped creating
+  the datasource for this application, and never retries for the life of the application
+  object, even though `this.datasources` is supplied on every request.
+
 ### Hit rates (2026-12-07)
 
 | Run | Trials | Result | Persistent-failure rate (95% interval) | Median `accepted1s` |
@@ -186,6 +270,13 @@ Evidence from the events and forensics:
 | `inplace-c1000-comp20` (`inplace`, `REPRO_START_COMPONENTS=20`) | 10 | 5 CLEAN, 4 TRANSIENT, **1 PERSISTENT_CONFIRMED** | 0.10 (0.02–0.40) | ~1510 |
 | `inplace-c1000-comp20-b` (`inplace`, `REPRO_START_COMPONENTS=20`) | 20 | 16 CLEAN, 4 TRANSIENT | 0 (0–0.16) | ~1530 |
 | `inplace-c1000-comp20-c` (`inplace`, `REPRO_START_COMPONENTS=20`) | 50 | 39 CLEAN, 11 TRANSIENT | 0 (0–0.07) | ~1490 |
+| `restart-c1000-comp20` (`restart`, `REPRO_START_COMPONENTS=20`) | 50 | 43 CLEAN, 7 TRANSIENT | 0 (0–0.07) | ~1470 |
+| `restart-c1000-comp20-b` (`restart`, `REPRO_START_COMPONENTS=20`) | 50 | 38 CLEAN, 12 TRANSIENT | 0 (0–0.07) | ~1560 |
+| `restart-c1000-comp20-sqlsleep3s` (`REPRO_START_SQL_SLEEP_MS=3000`) | 20 | 15 CLEAN, 5 TRANSIENT | 0 (0–0.16) | 1000 (all) |
+| `restart-c1000-comp20-sqlsleep25s` (`REPRO_START_SQL_SLEEP_MS=25000`, `--after-ms 35000`) | 20 | 20 TRANSIENT | 0 (0–0.16) | 1000 (all) |
+| `restart-c1000-comp20-induce1-before` (`REPRO_INDUCE_START_FAILURES=1`, `_AT=before`) | 20 | 20 TRANSIENT | 0 (0–0.16) | ~1470 |
+| `restart-c1000-comp20-induce1-after` (`REPRO_INDUCE_START_FAILURES=1`, `_AT=after`) | 20 | 20 TRANSIENT | 0 (0–0.16) | ~1550 |
+| `rerun-hit1-readylog-c200` (2026-12-08; hit-1 settings, `--gate ready-log`, c200) | 166 | 126 CLEAN, 39 TRANSIENT, **1 PERSISTENT_CONFIRMED** (trial 166) | 0.006 (0.001–0.033) | 729 |
 
 All TRANSIENT errors at c1000, c2000 and cpu1 were the `serializeJSON` bug (CF-4232120), thrown
 from `index.cfm` while the application was starting. None were datasource errors. Raising
@@ -218,6 +309,13 @@ Second reproduction (`inplace-c1000-comp20`, trial 3):
 - The 4 TRANSIENTs were CF-4232120. Total so far: 2 hits in 74 restarts.
 - `inplace-c1000-comp20-b`: 0 hits in 20. The TRANSIENT 500s were "The ClientScope service is not available" during the startup window (CF-4232120 also logged), not datasource errors. The shutdown-time "Could not locate" error appeared in the old JVM before trials 10, 16 and 18. 2 restarts needed SIGKILL. The baseline forensics (healthy heap dump) is in `trial-01-baseline-forensics/`. 20-component total: 1 hit in 30 (0.03, 95% CI 0.006–0.17). Overall: 2 hits in 94 restarts.
 - `inplace-c1000-comp20-c`: 0 hits in 50. TRANSIENT errors after the restart were serializeJSON (CF-4232120, 11 trials). Errors in the OLD JVM during shutdown: "Could not locate app_DsnRepro_repro" (trials 3, 13, 16) and, once, a NullPointerException in `ApplicationScope.getApplicationSettings()` returning null (trial 22, ~130ms after "Stopping server"). 13/50 restarts needed SIGKILL. 20-component total: 1 hit in 80 (0.0125, 95% CI 0.002–0.07). Overall: 2 hits in 144 restarts.
+- `restart-c1000-comp20`: 0 hits in 50 (full container restarts, after the in-place supervisor was removed). The 7 TRANSIENT trials were serializeJSON 503s only (CF-4232120, 1–3 per trial). No "Could not locate" or NPE shutdown errors appeared in the captured trial logs. 20-component total: 1 hit in 130 (0.0077, 95% CI 0.001–0.042). Overall: 2 hits in 194 restarts (95% CI 0.003–0.037).
+- `restart-c1000-comp20-b`: 0 hits in 50. All 16 5xx responses were serializeJSON 503s (CF-4232120). No shutdown-time "Could not locate" or NPE errors in the trial logs. 20-component total: 1 hit in 180 (0.0056, 95% CI 0.001–0.031). Overall: 2 hits in 244 restarts (95% CI 0.002–0.029).
+- `restart-c1000-comp20-sqlsleep3s`: 0 hits in 20. Start #1 held for ~3.2s in `SELECT SLEEP(3)`, so all 1000 workers queued behind it. The 5xx were serializeJSON only.
+- `restart-c1000-comp20-sqlsleep25s`: 0 hits in 20. The 20s request timeout did NOT interrupt start #1: `SLEEP(25)` completed and the start succeeded (no `start.fail` events). Each trial's ~25 TRANSIENT 503s were queued requests that hit "The request has exceeded the allowable time limit Tag: CFQUERY" at their own query after waiting. So this did not exercise a failed-start path.
+- Overall after the SQL-sleep runs: 2 hits in 284 restarts (95% CI 0.002–0.025).
+- `restart-c1000-comp20-induce1-before` / `-after`: 0 hits in 40. In every trial, start #1 threw (the single induced 503), start #2 succeeded, and the app served normally. A failed first start under load (before or after the first query) does not, by itself, leave the datasource lookup broken. Other 5xx: serializeJSON only (4 and 7).
+- Overall after the induced-failure runs: 2 hits in 324 restarts (95% CI 0.002–0.022).
 
 - Including the smoke runs, there was 1 persistent failure in 24 restart trials at
   concurrency 200. That is far below the production rate, so the load needs escalating

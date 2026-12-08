@@ -1,0 +1,6 @@
+Writing to /Users/bennadel/Sites/ColdFusion-Database-Not-Found/results/2026-12-07T17-17-08-081Z-inplace-c1000-comp20-c/trial-01-baseline-forensics
+JVM pid: 329
+main [01-before]: HTTP/1.1 200 OK 
+thread dumps: 3
+heap dump:  82M
+Done (baseline). Evidence in /Users/bennadel/Sites/ColdFusion-Database-Not-Found/results/2026-12-07T17-17-08-081Z-inplace-c1000-comp20-c/trial-01-baseline-forensics

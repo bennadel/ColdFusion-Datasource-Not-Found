@@ -1,0 +1,11 @@
+Writing to /Users/bennadel/Sites/ColdFusion-Database-Not-Found/results/2026-12-08T10-42-35-995Z-rerun-hit1-readylog-c200/trial-166-forensics
+JVM pid: 7
+main [01-before]: HTTP/1.1 503 Service Unavailable X-Repro-Error-Msg: Datasource repro could not be found.
+thread dumps: 3
+heap dump:  77M
+forensics default: {"appName":"DsnReproForensics","thread":"XNIO-1 task-20","appDatasources":"repro","svcClass":"coldfusion.sql.Executive","svcDatasourcesError":"coldfusion.security.SecurityManager$UnauthenticatedCredentialsException: ","svcNames":"","queryOk":true,"sqlMode":"ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION"} 
+main [02-after-forensics-app]: HTTP/1.1 503 Service Unavailable X-Repro-Error-Msg: Datasource repro could not be found.
+main [03-after-touch]: HTTP/1.1 503 Service Unavailable X-Repro-Error-Msg: Datasource repro could not be found.
+stop: {"stopped":true} 
+main [04-after-applicationStop]: HTTP/1.1 200 OK 
+Done. Evidence in /Users/bennadel/Sites/ColdFusion-Database-Not-Found/results/2026-12-08T10-42-35-995Z-rerun-hit1-readylog-c200/trial-166-forensics

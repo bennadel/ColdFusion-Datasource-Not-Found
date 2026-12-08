@@ -1,0 +1,32 @@
+{
+  "runId": "2026-12-07T14-57-49-505Z-smoke",
+  "opts": {
+    "label": "smoke",
+    "trials": 2,
+    "concurrency": 200,
+    "variant": "restart",
+    "gate": "none",
+    "readyPattern": "application services are now available|ColdFusion started",
+    "warmMs": 3000,
+    "afterMs": 20000,
+    "quietMs": 5000,
+    "verdictCount": 10,
+    "confirmWaitMs": 60000,
+    "stopOnHit": true,
+    "streak": false,
+    "skipSetup": false
+  },
+  "tally": {
+    "CLEAN": 2
+  },
+  "attempts": 2,
+  "hits": 0,
+  "hitRate": 0,
+  "hitRate95": [
+    0,
+    0.658
+  ],
+  "longestStreak": 0,
+  "neoChangedInTrials": [],
+  "medianAccepted1s": 642
+}

@@ -1,0 +1,33 @@
+{
+  "runId": "2026-12-07T15-04-22-554Z-smoke-gate-readylog",
+  "opts": {
+    "label": "smoke-gate-readylog",
+    "trials": 1,
+    "concurrency": 200,
+    "variant": "restart",
+    "stopTimeout": "5",
+    "gate": "ready-log",
+    "readyPattern": "application services are now available|ColdFusion started",
+    "warmMs": 3000,
+    "afterMs": 20000,
+    "quietMs": 5000,
+    "verdictCount": 10,
+    "confirmWaitMs": 60000,
+    "stopOnHit": true,
+    "streak": false,
+    "skipSetup": true
+  },
+  "tally": {
+    "PERSISTENT_CONFIRMED": 1
+  },
+  "attempts": 1,
+  "hits": 1,
+  "hitRate": 1,
+  "hitRate95": [
+    0.207,
+    1
+  ],
+  "longestStreak": 1,
+  "neoChangedInTrials": [],
+  "medianAccepted1s": 602
+}

@@ -1,0 +1,33 @@
+{
+  "runId": "2026-12-07T15-03-35-947Z-smoke-gate-firstok",
+  "opts": {
+    "label": "smoke-gate-firstok",
+    "trials": 1,
+    "concurrency": 200,
+    "variant": "restart",
+    "stopTimeout": "5",
+    "gate": "first-ok",
+    "readyPattern": "application services are now available|ColdFusion started",
+    "warmMs": 3000,
+    "afterMs": 20000,
+    "quietMs": 5000,
+    "verdictCount": 10,
+    "confirmWaitMs": 60000,
+    "stopOnHit": true,
+    "streak": false,
+    "skipSetup": true
+  },
+  "tally": {
+    "CLEAN": 1
+  },
+  "attempts": 1,
+  "hits": 0,
+  "hitRate": 0,
+  "hitRate95": [
+    0,
+    0.793
+  ],
+  "longestStreak": 0,
+  "neoChangedInTrials": [],
+  "medianAccepted1s": 865
+}

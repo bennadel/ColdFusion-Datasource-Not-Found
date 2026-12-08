@@ -103,6 +103,26 @@ component {
 
 			}
 
+			// Slow first query: a MySQL SLEEP() through the per-application datasource. It
+			// holds the start (and a live JDBC connection) open while the load piles in.
+			// Only the first N starts per JVM sleep, so a sleep longer than the request
+			// timeout causes failed start(s) followed by normal ones (not a self-inflicted
+			// permanent failure).
+			var sqlSleepMs = envNumber( "REPRO_START_SQL_SLEEP_MS", 0 );
+
+			if ( sqlSleepMs && ( startNumber <= envNumber( "REPRO_START_SQL_SLEEP_STARTS", 1 ) ) ) {
+
+				probe( "start.sqlSleep.enter", { "startNumber": startNumber, "ms": sqlSleepMs }, true );
+				queryExecute(
+					"SELECT SLEEP( :seconds ) AS slept",
+					{
+						seconds: { value: ( sqlSleepMs / 1000 ), cfsqltype: "decimal", scale: 3 }
+					}
+				);
+				probe( "start.sqlSleep.exit", { "startNumber": startNumber }, true );
+
+			}
+
 			// Make sure that critical datasource settings are in place (same as the blog).
 			assertDatasourceSettings();
 

@@ -1,0 +1,20 @@
+{
+  "opts": {
+    "label": "rate-nogate-c1000",
+    "trials": 10,
+    "concurrency": 1000,
+    "variant": "restart",
+    "stopTimeout": "5",
+    "gate": "none",
+    "readyPattern": "application services are now available|ColdFusion started",
+    "warmMs": 3000,
+    "afterMs": 20000,
+    "quietMs": 5000,
+    "verdictCount": 10,
+    "confirmWaitMs": 60000,
+    "stopOnHit": false,
+    "streak": false,
+    "skipSetup": false
+  },
+  "env": {}
+}

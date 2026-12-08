@@ -1,0 +1,34 @@
+{
+  "runId": "2026-12-07T15-30-02-424Z-rate-nogate-c1000",
+  "opts": {
+    "label": "rate-nogate-c1000",
+    "trials": 10,
+    "concurrency": 1000,
+    "variant": "restart",
+    "stopTimeout": "5",
+    "gate": "none",
+    "readyPattern": "application services are now available|ColdFusion started",
+    "warmMs": 3000,
+    "afterMs": 20000,
+    "quietMs": 5000,
+    "verdictCount": 10,
+    "confirmWaitMs": 60000,
+    "stopOnHit": false,
+    "streak": false,
+    "skipSetup": false
+  },
+  "tally": {
+    "CLEAN": 6,
+    "TRANSIENT": 4
+  },
+  "attempts": 10,
+  "hits": 0,
+  "hitRate": 0,
+  "hitRate95": [
+    0,
+    0.278
+  ],
+  "longestStreak": 0,
+  "neoChangedInTrials": [],
+  "medianAccepted1s": 1480
+}

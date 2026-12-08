@@ -1,0 +1,33 @@
+{
+  "runId": "2026-12-07T15-17-08-169Z-rate-readylog-c200",
+  "opts": {
+    "label": "rate-readylog-c200",
+    "trials": 10,
+    "concurrency": 200,
+    "variant": "restart",
+    "stopTimeout": "5",
+    "gate": "ready-log",
+    "readyPattern": "application services are now available|ColdFusion started",
+    "warmMs": 3000,
+    "afterMs": 20000,
+    "quietMs": 5000,
+    "verdictCount": 10,
+    "confirmWaitMs": 60000,
+    "stopOnHit": false,
+    "streak": false,
+    "skipSetup": true
+  },
+  "tally": {
+    "CLEAN": 10
+  },
+  "attempts": 10,
+  "hits": 0,
+  "hitRate": 0,
+  "hitRate95": [
+    0,
+    0.278
+  ],
+  "longestStreak": 0,
+  "neoChangedInTrials": [],
+  "medianAccepted1s": 896
+}

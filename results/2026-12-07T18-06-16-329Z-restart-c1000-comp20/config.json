@@ -1,0 +1,24 @@
+{
+  "opts": {
+    "label": "restart-c1000-comp20",
+    "trials": 50,
+    "concurrency": 1000,
+    "variant": "restart",
+    "stopTimeout": "10",
+    "gate": "none",
+    "readyPattern": "application services are now available|ColdFusion started",
+    "warmMs": 3000,
+    "afterMs": 20000,
+    "quietMs": 5000,
+    "verdictCount": 10,
+    "confirmWaitMs": 60000,
+    "stopOnHit": true,
+    "streak": false,
+    "skipSetup": false,
+    "forensics": true,
+    "heap": true
+  },
+  "env": {
+    "REPRO_START_COMPONENTS": "20"
+  }
+}

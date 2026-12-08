@@ -1,0 +1,2 @@
+1:
+jcmd unavailable; sent SIGQUIT, see docker logs

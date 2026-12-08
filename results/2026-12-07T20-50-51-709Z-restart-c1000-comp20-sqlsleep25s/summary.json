@@ -1,0 +1,35 @@
+{
+  "runId": "2026-12-07T20-50-51-709Z-restart-c1000-comp20-sqlsleep25s",
+  "opts": {
+    "label": "restart-c1000-comp20-sqlsleep25s",
+    "trials": 20,
+    "concurrency": 1000,
+    "variant": "restart",
+    "stopTimeout": "10",
+    "gate": "none",
+    "readyPattern": "application services are now available|ColdFusion started",
+    "warmMs": 3000,
+    "afterMs": 35000,
+    "quietMs": 5000,
+    "verdictCount": 10,
+    "confirmWaitMs": 60000,
+    "stopOnHit": true,
+    "streak": false,
+    "skipSetup": false,
+    "forensics": true,
+    "heap": true
+  },
+  "tally": {
+    "TRANSIENT": 20
+  },
+  "attempts": 20,
+  "hits": 0,
+  "hitRate": 0,
+  "hitRate95": [
+    0,
+    0.161
+  ],
+  "longestStreak": 0,
+  "neoChangedInTrials": [],
+  "medianAccepted1s": 1000
+}

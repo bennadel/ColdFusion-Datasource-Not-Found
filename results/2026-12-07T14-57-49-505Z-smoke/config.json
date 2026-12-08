@@ -1,0 +1,19 @@
+{
+  "opts": {
+    "label": "smoke",
+    "trials": 2,
+    "concurrency": 200,
+    "variant": "restart",
+    "gate": "none",
+    "readyPattern": "application services are now available|ColdFusion started",
+    "warmMs": 3000,
+    "afterMs": 20000,
+    "quietMs": 5000,
+    "verdictCount": 10,
+    "confirmWaitMs": 60000,
+    "stopOnHit": true,
+    "streak": false,
+    "skipSetup": false
+  },
+  "env": {}
+}

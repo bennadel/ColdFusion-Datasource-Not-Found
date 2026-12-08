@@ -1,0 +1,22 @@
+{
+  "opts": {
+    "label": "rerun-hit1-readylog-c200",
+    "trials": 200,
+    "concurrency": 200,
+    "variant": "restart",
+    "stopTimeout": "5",
+    "gate": "ready-log",
+    "readyPattern": "application services are now available|ColdFusion started",
+    "warmMs": 3000,
+    "afterMs": 20000,
+    "quietMs": 5000,
+    "verdictCount": 10,
+    "confirmWaitMs": 60000,
+    "stopOnHit": true,
+    "streak": false,
+    "skipSetup": false,
+    "forensics": true,
+    "heap": true
+  },
+  "env": {}
+}
